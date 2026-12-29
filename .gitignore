@@ -1,0 +1,10 @@
+# Raw Stitch reference export & unused draft assets
+stitch_premium_auto_detailing_website/
+assets/images/home/hero-bugatti.png
+assets/images/home/hero-car.jpg
+assets/images/home/hero-car.png
+
+# OS / temp files
+.DS_Store
+Thumbs.db
+*.tmp

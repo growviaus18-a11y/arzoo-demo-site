@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARZOO DEMO CAR — Book &amp; Contact</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cobalt': '#1456C6',
+        'on-cobalt': '#FFFFFF',
+        'obsidian': '#1C1D20',
+        'on-obsidian': '#F3F4F6',
+        'obsidian-muted': '#9CA3AF',
+        'light-primary': '#003F9C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1456C6',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5D89',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE3F5',
+        'light-on-secondary-container': '#1E2F58',
+        'light-tertiary': '#7A2D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#E6E8ED',
+        'light-on-background': '#191B22',
+        'light-surface': '#E6E8ED',
+        'light-surface-dim': '#D7DAE2',
+        'light-surface-bright': '#F4F5F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F7',
+        'light-surface-container': '#ECEEF2',
+        'light-surface-container-high': '#E1E4EB',
+        'light-surface-container-highest': '#D5D9E2',
+        'light-on-surface': '#191B22',
+        'light-on-surface-variant': '#5A5E6B',
+        'light-outline': '#737785',
+        'light-outline-variant': '#C7CBD6',
+        'light-inverse-surface': '#1C1D20',
+        'light-inverse-on-surface': '#F3F4F6',
+        'dark-primary': '#B1C5FF',
+        'dark-on-primary': '#002C71',
+        'dark-primary-container': '#1456C6',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B5C5F7',
+        'dark-on-secondary': '#1E2F58',
+        'dark-secondary-container': '#354670',
+        'dark-on-secondary-container': '#DAE2FF',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141518',
+        'dark-on-background': '#E8EAEF',
+        'dark-surface': '#1C1D20',
+        'dark-surface-dim': '#141518',
+        'dark-surface-bright': '#2A2C30',
+        'dark-surface-container-lowest': '#101114',
+        'dark-surface-container-low': '#1C1D20',
+        'dark-surface-container': '#232529',
+        'dark-surface-container-high': '#2C2E33',
+        'dark-surface-container-highest': '#36383E',
+        'dark-on-surface': '#E8EAEF',
+        'dark-on-surface-variant': '#A3A7B3',
+        'dark-outline': '#8D909F',
+        'dark-outline-variant': '#3D4049',
+        'dark-inverse-surface': '#F3F4F7',
+        'dark-inverse-on-surface': '#191B22',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-1.0px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    /* Architectural Box Elevation & Surface Craft */
+    nav[aria-label="Primary navigation"] {
+      box-shadow: inset 0 1px 2px rgba(25, 27, 34, 0.06), 0 0 0 1px rgba(199, 203, 214, 0.75);
+    }
+    nav[aria-label="Primary navigation"] a[aria-current="page"] {
+      box-shadow: 0 2px 6px -1px rgba(25, 27, 34, 0.10), 0 0 0 1px rgba(199, 203, 214, 0.45);
+    }
+    .rounded-xl.bg-light-surface-container-lowest,
+    .rounded-lg.bg-light-surface-container-lowest {
+      box-shadow: 0 0 0 1px rgba(199, 203, 214, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 14px 32px -14px rgba(25, 27, 34, 0.12), 0 4px 10px -4px rgba(25, 27, 34, 0.05);
+    }
+    .rounded-xl.bg-light-surface-container-low,
+    .rounded-lg.bg-light-surface-container-low {
+      box-shadow: 0 0 0 1px rgba(199, 203, 214, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 22px -12px rgba(25, 27, 34, 0.09);
+    }
+    .rounded-xl.bg-dark-surface-container,
+    .rounded-xl.bg-obsidian {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 36px -14px rgba(0, 0, 0, 0.50);
+    }
+    .rounded-xl.bg-cobalt {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.14), 0 22px 46px -14px rgba(20, 86, 198, 0.48);
+    }
+    .rounded-xl.overflow-hidden {
+      box-shadow: 0 0 0 1px rgba(25, 27, 34, 0.08), 0 16px 36px -16px rgba(25, 27, 34, 0.16);
+    }
+    .service-card, .tier-card, .gallery-card, a[data-component-type="card"], .faq-item {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .service-card:hover, .tier-card:hover, .gallery-card:hover, a[data-component-type="card"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1px rgba(20, 86, 198, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 20px 40px -14px rgba(25, 27, 34, 0.16);
+    }
+  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/motion.css">
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared App Shell Header -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-6">
+      <a href="index.html" class="flex items-center gap-2.5 text-light-on-surface">
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="13.5" stroke="currentColor" stroke-width="2.2"/><path d="M10 22L16 8.5L22 22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 17.5H19.8" stroke="#1456C6" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="12" r="1.4" fill="#1456C6"/></svg>
+        <span class="font-headline text-title-md tracking-tight uppercase" data-design-text-token="title-md">ARZOO DEMO CAR</span>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-6">
+        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">CALL: +91 6353390918</span>
+        <nav aria-label="Primary navigation" class="flex items-center gap-1 bg-light-surface-container-low rounded-full p-1">
+          <a href="index.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-headline text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="services.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-headline text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Services</a>
+          <a href="about.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-headline text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">About Us</a>
+          <a href="our-work.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-headline text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Our Work</a>
+          <a href="quotes.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-headline text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Pricing</a>
+          <a href="contact.html" class="px-4 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface font-headline text-label-lg" aria-current="page" data-design-text-token="label-lg">Contact</a>
+        </nav>
+      </div>
+
+      <a href="contact.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-obsidian text-on-obsidian px-6 py-2.5 font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-cobalt">
+        <span data-design-text-token="label-lg">Book a Detail</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Editorial Header -->
+    <section class="max-w-7xl mx-auto px-page-margin pt-12 pb-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+          <span class="font-label text-label-md text-light-on-surface uppercase" data-design-text-token="label-md">STUDIO RESERVATION</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase tabular-nums">MON–SAT • 08:00–19:00</span>
+        </div>
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <h1 class="font-display text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+            <span class="text-light-on-surface-variant">Reserve Your</span> Studio Bay.
+          </h1>
+          <p class="font-label text-label-md text-light-on-surface-variant uppercase max-w-xl" data-design-text-token="label-md">
+            BOOK A DEDICATED CLIMATE-CONTROLLED BAY IN LONDON E14 OR SCHEDULE ENCLOSED CARRIER PICKUP.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservation Split -->
+    <section class="max-w-7xl mx-auto px-page-margin pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+        <!-- Left: Form -->
+        <div class="lg:col-span-7 rounded-xl bg-light-surface-container-lowest p-8 flex flex-col justify-between gap-6">
+          <form id="bookingForm" class="flex flex-col gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface uppercase" data-design-text-token="label-sm">Full Name</span>
+                <input type="text" required placeholder="Marcus Vance" class="rounded bg-light-surface-container-low border border-light-outline-variant px-4 py-3 font-body text-body-md text-light-on-surface focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none">
+              </label>
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface uppercase" data-design-text-token="label-sm">Email Address</span>
+                <input type="email" required placeholder="owner@garage.com" class="rounded bg-light-surface-container-low border border-light-outline-variant px-4 py-3 font-body text-body-md text-light-on-surface focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface uppercase" data-design-text-token="label-sm">Vehicle Make &amp; Model</span>
+                <input type="text" required placeholder="e.g. 2024 Porsche 911 GT3" class="rounded bg-light-surface-container-low border border-light-outline-variant px-4 py-3 font-body text-body-md text-light-on-surface focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface uppercase" data-design-text-token="label-sm">Preferred Date</span>
+                <input type="date" required class="rounded bg-light-surface-container-low border border-light-outline-variant px-4 py-3 font-body text-body-md text-light-on-surface focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-on-surface uppercase" data-design-text-token="label-sm">Service Package</span>
+              <select class="rounded bg-light-surface-container-low border border-light-outline-variant px-4 py-3 font-body text-body-md text-light-on-surface focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none">
+                <option>Essential Studio Detail ($240)</option>
+                <option selected>Signature Correction ($690)</option>
+                <option>Concierge Ceramic ($1,450)</option>
+                <option>Custom Restoration / Quote Request</option>
+              </select>
+            </label>
+
+            <label class="flex items-center gap-3 pt-1 cursor-pointer">
+              <input type="checkbox" class="rounded text-cobalt focus:ring-cobalt">
+              <span class="font-body text-body-md text-light-on-surface">Request enclosed carrier pickup &amp; return</span>
+            </label>
+
+            <button type="submit" class="mt-2 inline-flex items-center justify-between gap-4 rounded-full bg-cobalt text-on-cobalt pl-6 pr-2 py-2 font-headline text-label-lg hover:bg-obsidian transition-colors duration-state-change ease-state-change self-start">
+              <span>Confirm Studio Reservation</span>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest text-cobalt" aria-hidden="true">
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </span>
+            </button>
+            <p id="bookingStatus" class="hidden font-label text-label-sm text-cobalt uppercase" role="status"></p>
+          </form>
+        </div>
+
+        <!-- Right: Concierge + Studio Visual -->
+        <aside class="lg:col-span-5 flex flex-col gap-6">
+          <div class="rounded-xl bg-obsidian text-on-obsidian p-8 flex flex-col gap-6">
+            <span class="font-label text-label-sm text-obsidian-muted uppercase" data-design-text-token="label-sm">DIRECT CONCIERGE</span>
+            <div>
+              <div class="font-label text-label-sm text-obsidian-muted uppercase">PHONE</div>
+              <div class="font-headline text-headline-sm text-on-obsidian tabular-nums mt-1">+91 6353390918</div>
+            </div>
+            <div>
+              <div class="font-label text-label-sm text-obsidian-muted uppercase">EMAIL</div>
+              <div class="font-headline text-headline-sm text-on-obsidian mt-1">hello@arzoodemocar.com</div>
+            </div>
+            <div>
+              <div class="font-label text-label-sm text-obsidian-muted uppercase">LONDON STUDIO</div>
+              <p class="font-body text-body-md text-on-obsidian/90 mt-1">123 Express Way, Auto District, London, E14 5RE, United Kingdom</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl overflow-hidden flex-1">
+            <img loading="lazy" decoding="async" src="assets/images/contact/image_1.jpg" alt="ARZOO DEMO CAR London private client handover lounge" class="w-full h-full min-h-[220px] object-cover">
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4-Step Process Strip -->
+    <section class="max-w-7xl mx-auto px-page-margin py-14 border-t border-light-outline-variant">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 flex items-center gap-5">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full border-2 border-cobalt text-cobalt shrink-0" aria-hidden="true">
+            <span class="w-2.5 h-2.5 rounded-full bg-cobalt"></span>
+          </span>
+          <h2 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
+            Seamless Studio Intake, Step by Step.
+          </h2>
+        </div>
+        <div class="lg:col-span-6 grid grid-cols-4 gap-4 text-center">
+          <div class="flex flex-col items-center gap-2">
+            <span class="w-10 h-10 rounded-full bg-cobalt text-on-cobalt inline-flex items-center justify-center font-label text-label-sm tabular-nums">01</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">RESERVE</span>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <span class="w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface inline-flex items-center justify-center font-label text-label-sm tabular-nums">02</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">INSPECT</span>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <span class="w-10 h-10 rounded-full bg-obsidian text-on-obsidian inline-flex items-center justify-center font-label text-label-sm tabular-nums">03</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">DETAIL</span>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <span class="w-10 h-10 rounded-full bg-cobalt text-on-cobalt inline-flex items-center justify-center font-label text-label-sm tabular-nums">04</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">DELIVER</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Storytelling: The Arrival & Handover Experience -->
+    <section class="bg-obsidian text-on-obsidian py-16">
+      <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <span class="font-label text-label-sm text-obsidian-muted uppercase">THE STUDIO EXPERIENCE</span>
+          <h2 class="font-headline text-display-md text-on-obsidian text-balance">
+            From Key Handover to Final Reveal.
+          </h2>
+          <p class="font-body text-body-md text-on-obsidian/90 text-pretty">
+            When you arrive at 123 Express Way—or when our enclosed carrier collects from your driveway—your vehicle enters a private diagnostic bay. Together with your lead detailer, we walk around under 6500K inspection light, log baseline micron readings, and send daily WhatsApp progress photos until handover.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div class="rounded-xl bg-dark-surface-container p-4">
+              <div class="font-label text-label-sm text-light-secondary-container uppercase">PRIVATE BAY</div>
+              <p class="font-body text-body-sm text-obsidian-muted mt-1">15-min walkaround at drop-off.</p>
+            </div>
+            <div class="rounded-xl bg-dark-surface-container p-4">
+              <div class="font-label text-label-sm text-light-secondary-container uppercase">LIVE UPDATES</div>
+              <p class="font-body text-body-sm text-obsidian-muted mt-1">Daily WhatsApp progress photos.</p>
+            </div>
+            <div class="rounded-xl bg-dark-surface-container p-4">
+              <div class="font-label text-label-sm text-light-secondary-container uppercase">ENCLOSED</div>
+              <p class="font-body text-body-sm text-obsidian-muted mt-1">Covered Greater London carrier.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7">
+          <img loading="lazy" decoding="async" src="assets/images/contact/image_2.jpg" alt="Evening studio handover under warm architectural spotlights" class="w-full h-80 object-cover rounded-xl">
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Reviews -->
+    <section class="max-w-7xl mx-auto px-page-margin py-16 border-b border-light-outline-variant">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-label text-label-sm text-cobalt uppercase">GOOGLE REVIEWS • 4.9 / 5.0</span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface mt-1">Smooth Booking &amp; Concierge Care.</h2>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface-variant uppercase">428 VERIFIED REVIEWS</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="rounded-xl bg-light-surface-container-lowest p-7 flex flex-col justify-between gap-6">
+          <span class="font-label text-label-sm text-cobalt uppercase">GOOGLE • ★★★★★</span>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            “Enclosed pickup from Chelsea arrived right on the minute. Received daily photos of the correction and a spotless return.”
+          </p>
+          <div>
+            <div class="font-headline text-title-md text-light-on-surface">Liam O’Connor</div>
+            <div class="font-label text-label-sm text-light-on-surface-variant uppercase mt-0.5">AUDI RS6 AVANT</div>
+          </div>
+        </article>
+        <article class="rounded-xl bg-light-surface-container-low p-7 flex flex-col justify-between gap-6">
+          <span class="font-label text-label-sm text-cobalt uppercase">GOOGLE • ★★★★★</span>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            “Concierge confirmed my E14 bay within twenty minutes and walked me through the paint depth readings in person.”
+          </p>
+          <div>
+            <div class="font-headline text-title-md text-light-on-surface">Sophia Lindqvist</div>
+            <div class="font-label text-label-sm text-light-on-surface-variant uppercase mt-0.5">PORSCHE TAYCAN CROSS TURISMO</div>
+          </div>
+        </article>
+        <article class="rounded-xl bg-light-surface-container-lowest p-7 flex flex-col justify-between gap-6">
+          <span class="font-label text-label-sm text-cobalt uppercase">GOOGLE • ★★★★★</span>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            “Effortless scheduling and zero delays. My 720S was cured, inspected, and ready right on schedule.”
+          </p>
+          <div>
+            <div class="font-headline text-title-md text-light-on-surface">Tariq Al-Mansoor</div>
+            <div class="font-label text-label-sm text-light-on-surface-variant uppercase mt-0.5">MCLAREN 720S</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Booking FAQ -->
+    <section class="max-w-7xl mx-auto px-page-margin py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4 flex flex-col gap-3">
+          <span class="font-label text-label-sm text-cobalt uppercase">BOOKING FAQ</span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">Drop-Off, Transport &amp; Prep.</h2>
+        </div>
+        <div class="lg:col-span-8 flex flex-col gap-3">
+          <div class="faq-item rounded-xl bg-light-surface-container-lowest p-6">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="true">
+              <span class="font-headline text-title-md text-light-on-surface">How far in advance should I book a ceramic or correction slot?</span>
+              <span class="material-symbols-outlined text-cobalt transition-transform duration-200 rotate-180" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel pt-3 font-body text-body-md text-light-on-surface-variant">
+              We recommend booking 7–10 days ahead for multi-day correction or ceramic bays, though same-week openings are occasionally available for Essential Details.
+            </div>
+          </div>
+          <div class="faq-item rounded-xl bg-light-surface-container-low p-6">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-headline text-title-md text-light-on-surface">Do I need to wash my car before dropping it off?</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-200" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel hidden pt-3 font-body text-body-md text-light-on-surface-variant">
+              Not at all—every booking starts with our full pH-neutral snow foam dwell and chemical decontamination wash inside the bay.
+            </div>
+          </div>
+          <div class="faq-item rounded-xl bg-light-surface-container-lowest p-6">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-headline text-title-md text-light-on-surface">How does enclosed carrier pickup and return work?</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-200" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel hidden pt-3 font-body text-body-md text-light-on-surface-variant">
+              Our insured single-car enclosed transporter collects from your home or office within Greater London and returns your vehicle sealed in a breathable dust cover.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Cobalt Footer -->
+  <footer class="bg-cobalt text-on-cobalt py-14">
+    <div class="max-w-7xl mx-auto px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-on-cobalt/20">
+        <div class="md:col-span-5 flex flex-col gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full border-2 border-on-cobalt" aria-hidden="true">
+              <span class="w-1.5 h-1.5 rounded-full bg-on-cobalt"></span>
+            </span>
+            <span class="font-headline text-title-md uppercase" data-design-text-token="title-md">ARZOO DEMO CAR</span>
+          </div>
+          <p class="font-label text-label-sm text-on-cobalt/85 uppercase max-w-sm" data-design-text-token="label-sm">
+            PREMIUM CAR WASH AND DETAILING SERVICES THAT RESTORE, PROTECT, AND SHINE. EXPERIENCE THE ULTIMATE CARE FOR YOUR VEHICLE.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-6">
+          <div>
+            <span class="font-label text-label-sm text-on-cobalt/90 uppercase" data-design-text-token="label-sm">Direct Studio Concierge</span>
+            <div class="font-headline text-headline-sm text-on-cobalt mt-1" data-design-text-token="headline-sm">hello@arzoodemocar.com</div>
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <ul class="flex flex-col gap-2 font-label text-label-sm uppercase">
+              <li><a href="index.html" class="hover:underline">Home</a></li>
+              <li><a href="services.html" class="hover:underline">Services</a></li>
+              <li><a href="contact.html" class="hover:underline">Book Now</a></li>
+              <li><a href="about.html" class="hover:underline">About Us</a></li>
+            </ul>
+            <ul class="flex flex-col gap-2 font-label text-label-sm uppercase">
+              <li><a href="quotes.html" class="hover:underline">Pricing &amp; Quotes</a></li>
+              <li><a href="our-work.html" class="hover:underline">Our Work</a></li>
+              <li><a href="contact.html" class="hover:underline">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-6">
+          <div>
+            <span class="font-label text-label-sm text-on-cobalt/90 uppercase" data-design-text-token="label-sm">Join Us</span>
+            <div class="mt-1">
+              <a href="about.html" class="font-label text-label-md text-on-cobalt underline uppercase" data-design-text-token="label-md">VIEW OPEN POSITIONS</a>
+            </div>
+          </div>
+          <div>
+            <span class="font-label text-label-sm text-on-cobalt/90 uppercase" data-design-text-token="label-sm">Studio Address</span>
+            <p class="font-label text-label-sm text-on-cobalt uppercase mt-1" data-design-text-token="label-sm">
+              123 EXPRESS WAY, AUTO DISTRICT, LONDON, E14 5RE, UNITED KINGDOM
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-label text-label-sm text-on-cobalt/80 uppercase">
+        <span>© 2026 ARZOO DEMO CAR STUDIO. ALL RIGHTS RESERVED.</span>
+        <span>MON–SAT: 08:00 – 19:00</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const s = document.getElementById('bookingStatus');
+      s.textContent = 'RESERVATION RECEIVED — OUR CONCIERGE WILL CONFIRM YOUR BAY WITHIN 1 HOUR.';
+      s.classList.remove('hidden');
+      e.target.reset();
+    });
+    document.querySelectorAll('.faq-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        const panel = btn.nextElementSibling;
+        const icon = btn.querySelector('.material-symbols-outlined');
+        panel.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+        icon.classList.toggle('text-cobalt');
+        icon.classList.toggle('text-light-on-surface-variant');
+      });
+    });
+  </script>
+
+
+  <script src="assets/js/motion.js" defer></script>
+</body></html>

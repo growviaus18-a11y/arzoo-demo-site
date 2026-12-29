@@ -1,0 +1,542 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARZOO DEMO CAR — About Us</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cobalt': '#1456C6',
+        'on-cobalt': '#FFFFFF',
+        'obsidian': '#1C1D20',
+        'on-obsidian': '#F3F4F6',
+        'obsidian-muted': '#9CA3AF',
+        'light-primary': '#003F9C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1456C6',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5D89',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE3F5',
+        'light-on-secondary-container': '#1E2F58',
+        'light-tertiary': '#7A2D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#E6E8ED',
+        'light-on-background': '#191B22',
+        'light-surface': '#E6E8ED',
+        'light-surface-dim': '#D7DAE2',
+        'light-surface-bright': '#F4F5F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F7',
+        'light-surface-container': '#ECEEF2',
+        'light-surface-container-high': '#E1E4EB',
+        'light-surface-container-highest': '#D5D9E2',
+        'light-on-surface': '#191B22',
+        'light-on-surface-variant': '#5A5E6B',
+        'light-outline': '#737785',
+        'light-outline-variant': '#C7CBD6',
+        'light-inverse-surface': '#1C1D20',
+        'light-inverse-on-surface': '#F3F4F6',
+        'dark-primary': '#B1C5FF',
+        'dark-on-primary': '#002C71',
+        'dark-primary-container': '#1456C6',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B5C5F7',
+        'dark-on-secondary': '#1E2F58',
+        'dark-secondary-container': '#354670',
+        'dark-on-secondary-container': '#DAE2FF',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141518',
+        'dark-on-background': '#E8EAEF',
+        'dark-surface': '#1C1D20',
+        'dark-surface-dim': '#141518',
+        'dark-surface-bright': '#2A2C30',
+        'dark-surface-container-lowest': '#101114',
+        'dark-surface-container-low': '#1C1D20',
+        'dark-surface-container': '#232529',
+        'dark-surface-container-high': '#2C2E33',
+        'dark-surface-container-highest': '#36383E',
+        'dark-on-surface': '#E8EAEF',
+        'dark-on-surface-variant': '#A3A7B3',
+        'dark-outline': '#8D909F',
+        'dark-outline-variant': '#3D4049',
+        'dark-inverse-surface': '#F3F4F7',
+        'dark-inverse-on-surface': '#191B22',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-1.0px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .ruler-ticks {
+      background-image: repeating-linear-gradient(to right, rgba(115, 119, 133, 0.35) 0 1px, transparent 1px 10px);
+    }
+    /* Architectural Box Elevation & Surface Craft */
+    nav[aria-label="Primary navigation"] {
+      box-shadow: inset 0 1px 2px rgba(25, 27, 34, 0.06), 0 0 0 1px rgba(199, 203, 214, 0.75);
+    }
+    nav[aria-label="Primary navigation"] a[aria-current="page"] {
+      box-shadow: 0 2px 6px -1px rgba(25, 27, 34, 0.10), 0 0 0 1px rgba(199, 203, 214, 0.45);
+    }
+    .rounded-xl.bg-light-surface-container-lowest,
+    .rounded-lg.bg-light-surface-container-lowest {
+      box-shadow: 0 0 0 1px rgba(199, 203, 214, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 14px 32px -14px rgba(25, 27, 34, 0.12), 0 4px 10px -4px rgba(25, 27, 34, 0.05);
+    }
+    .rounded-xl.bg-light-surface-container-low,
+    .rounded-lg.bg-light-surface-container-low {
+      box-shadow: 0 0 0 1px rgba(199, 203, 214, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 22px -12px rgba(25, 27, 34, 0.09);
+    }
+    .rounded-xl.bg-dark-surface-container,
+    .rounded-xl.bg-obsidian {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 36px -14px rgba(0, 0, 0, 0.50);
+    }
+    .rounded-xl.bg-cobalt {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.14), 0 22px 46px -14px rgba(20, 86, 198, 0.48);
+    }
+    .rounded-xl.overflow-hidden {
+      box-shadow: 0 0 0 1px rgba(25, 27, 34, 0.08), 0 16px 36px -16px rgba(25, 27, 34, 0.16);
+    }
+    .service-card, .tier-card, .gallery-card, a[data-component-type="card"], .faq-item {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .service-card:hover, .tier-card:hover, .gallery-card:hover, a[data-component-type="card"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1px rgba(20, 86, 198, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 20px 40px -14px rgba(25, 27, 34, 0.16);
+    }
+  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/motion.css">
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared App Shell Header -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-6">
+      <a href="index.html" class="flex items-center gap-2.5 text-light-on-surface">
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="13.5" stroke="currentColor" stroke-width="2.2"/><path d="M10 22L16 8.5L22 22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 17.5H19.8" stroke="#1456C6" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="12" r="1.4" fill="#1456C6"/></svg>
+        <span class="font-headline text-title-md tracking-tight uppercase" data-design-text-token="title-md">ARZOO DEMO CAR</span>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-6">
+        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">CALL: +91 6353390918</span>
+        <nav aria-label="Primary navigation" class="flex items-center gap-1 bg-light-surface-container-low rounded-full p-1">
+          <a href="index.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-headline text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="services.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-headline text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Services</a>
+          <a href="about.html" class="px-4 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface font-headline text-label-lg" aria-current="page" data-design-text-token="label-lg">About Us</a>
+          <a href="our-work.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-headline text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Our Work</a>
+          <a href="quotes.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-headline text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Pricing</a>
+          <a href="contact.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-headline text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+      </div>
+
+      <a href="contact.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-obsidian text-on-obsidian px-6 py-2.5 font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-cobalt">
+        <span data-design-text-token="label-lg">Book a Detail</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Split Magazine Hero (Distinct from Home) -->
+    <section class="max-w-7xl mx-auto px-page-margin pt-12 pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-6">
+          <div class="flex items-center gap-3">
+            <span class="font-label text-label-md text-cobalt uppercase" data-design-text-token="label-md">ESTABLISHED 1980 • LONDON E14</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-outline-variant" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">COACHWORK ATELIER</span>
+          </div>
+          <h1 class="font-display text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+            <span class="text-light-on-surface-variant">Forty-Six Years of</span> Automotive Craft.
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-xl text-pretty" data-design-text-token="body-lg">
+            Founded as a two-bay coachwork preservation workshop in East London, ARZOO DEMO CAR has evolved into an architectural detailing studio trusted by concours collectors and modern supercar owners alike.
+          </p>
+          <div class="grid grid-cols-2 gap-4 pt-2">
+            <div class="rounded-xl bg-light-surface-container-low p-5">
+              <div class="font-display text-headline-lg text-light-on-surface tabular-nums">46 YRS</div>
+              <div class="font-label text-label-sm text-light-on-surface-variant uppercase mt-1">CONTINUOUS HERITAGE</div>
+            </div>
+            <div class="rounded-xl bg-cobalt text-on-cobalt p-5">
+              <div class="font-display text-headline-lg text-on-cobalt tabular-nums">£2.5M</div>
+              <div class="font-label text-label-sm text-on-cobalt/90 uppercase mt-1">CUSTODY INSURANCE</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 relative rounded-xl overflow-hidden bg-light-surface-container-low">
+          <img loading="lazy" decoding="async" src="assets/images/about/image_1.jpg" alt="Senior ARZOO DEMO CAR coachwork specialist inspecting a classic silver fender" class="w-full h-[540px] object-cover">
+          <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-4">
+            <span class="font-label text-label-sm text-on-obsidian bg-obsidian/90 px-4 py-2 rounded-full uppercase">LEAD COACHWORK STUDIO • BAY 01</span>
+            <span class="font-label text-label-sm text-light-on-surface bg-light-surface-container-lowest px-3 py-2 rounded-full tabular-nums">(LONDON E14)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-page-margin">
+      <div class="h-3 ruler-ticks" aria-hidden="true"></div>
+    </div>
+
+    <!-- Storytelling: 1980 Origin & Architectural Studio -->
+    <section class="max-w-7xl mx-auto px-page-margin pt-16 pb-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <span class="font-label text-label-sm text-cobalt uppercase" data-design-text-token="label-sm">OUR ORIGIN STORY</span>
+          <h2 class="font-headline text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">
+            <span class="text-light-on-surface-variant">From a Single</span> Coachwork Bay in 1980.
+          </h2>
+        </div>
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Before ceramic chemistry existed, our founders spent decades feeding hand-rubbed Connolly hides and reviving fragile nitrocellulose lacquers for pre-war and 1970s grand tourers. That patience still governs every bay today.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="rounded-xl bg-light-surface-container-low p-5">
+              <div class="font-label text-label-sm text-cobalt uppercase tabular-nums">1980</div>
+              <div class="font-headline text-title-md text-light-on-surface mt-1">Coachwork Roots</div>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Hand-glazing &amp; leather feeding in Docklands.</p>
+            </div>
+            <div class="rounded-xl bg-light-surface-container-lowest p-5">
+              <div class="font-label text-label-sm text-cobalt uppercase tabular-nums">2008</div>
+              <div class="font-headline text-title-md text-light-on-surface mt-1">Optical Lab</div>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Introduced ultrasonic depth &amp; 6500K lighting.</p>
+            </div>
+            <div class="rounded-xl bg-cobalt text-on-cobalt p-5">
+              <div class="font-label text-label-sm text-on-cobalt/90 uppercase tabular-nums">2026</div>
+              <div class="font-headline text-title-md text-on-cobalt mt-1">Infrared Studio</div>
+              <p class="font-body text-body-sm text-on-cobalt/90 mt-1">Climate-controlled ceramic &amp; PPF bays.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 rounded-xl overflow-hidden bg-light-surface-container-low">
+        <img loading="lazy" decoding="async" src="assets/images/about/image_2.jpg" alt="ARZOO DEMO CAR London climate-controlled detailing atelier" class="w-full h-[400px] object-cover">
+      </div>
+    </section>
+
+    <!-- Studio Craft & Inspection Standards (Reversed 5/7 Split) -->
+    <section class="max-w-7xl mx-auto px-page-margin py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <img loading="lazy" decoding="async" src="assets/images/about/image_3.jpg" alt="Swirl-finder LED inspection on metallic charcoal clearcoat" class="w-full h-72 object-cover rounded-xl">
+          <div class="rounded-xl bg-light-surface-container-lowest p-6 flex items-center justify-between gap-4 flex-1">
+            <div>
+              <span class="font-label text-label-sm text-cobalt uppercase">CERTIFIED STUDIO</span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface mt-1">IDA Master Detailers</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Skills-validated technicians on every bay.</p>
+            </div>
+            <span class="material-symbols-outlined text-cobalt text-[28px] shrink-0" aria-hidden="true">verified</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-xl bg-light-surface-container-low p-8 flex flex-col justify-between gap-6">
+          <div>
+            <span class="font-label text-label-sm text-cobalt uppercase">STUDIO DISCIPLINE</span>
+            <h2 class="font-headline text-display-md text-light-on-surface text-balance mt-2" data-design-text-token="display-md">
+              <span class="text-light-on-surface-variant">We Treat Every Chassis</span> Like a Collector Piece.
+            </h2>
+          </div>
+          <div class="flex flex-col gap-4 pt-4 border-t border-light-outline-variant">
+            <div class="flex items-start gap-4">
+              <span class="font-label text-label-sm text-cobalt uppercase tabular-nums pt-0.5">01</span>
+              <div>
+                <h3 class="font-headline text-title-md text-light-on-surface">Single-Stage &amp; Lacquer Preservation</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-0.5">Non-abrasive oil glazing for vintage paintwork where original thickness is irreplaceable.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="font-label text-label-sm text-cobalt uppercase tabular-nums pt-0.5">02</span>
+              <div>
+                <h3 class="font-headline text-title-md text-light-on-surface">48-Point Ultrasonic Telemetry</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-0.5">Every panel is measured and logged before a machine pad touches your clearcoat.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="font-label text-label-sm text-cobalt uppercase tabular-nums pt-0.5">03</span>
+              <div>
+                <h3 class="font-headline text-title-md text-light-on-surface">Positive-Pressure HEPA Curing</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-0.5">21°C, 45% RH climate-controlled bays keep airborne dust out of fresh ceramic bonds.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Metrics -->
+    <section class="bg-obsidian text-on-obsidian py-16">
+      <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="p-7 rounded-xl bg-dark-surface-container">
+          <div class="font-display text-display-md text-on-obsidian tabular-nums" data-design-text-token="display-md">30k+</div>
+          <div class="font-label text-label-sm text-obsidian-muted uppercase mt-2" data-design-text-token="label-sm">VEHICLES DETAILED SINCE 1980</div>
+        </div>
+        <div class="p-7 rounded-xl bg-dark-surface-container">
+          <div class="font-display text-display-md text-on-obsidian tabular-nums" data-design-text-token="display-md">96%</div>
+          <div class="font-label text-label-sm text-obsidian-muted uppercase mt-2" data-design-text-token="label-sm">CLIENT RETENTION &amp; SATISFACTION</div>
+        </div>
+        <div class="p-7 rounded-xl bg-dark-surface-container">
+          <div class="font-display text-display-md text-on-obsidian tabular-nums" data-design-text-token="display-md">100%</div>
+          <div class="font-label text-label-sm text-obsidian-muted uppercase mt-2" data-design-text-token="label-sm">DEIONIZED &amp; CLIMATE CONTROLLED</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Long-Term Collector Testimonials & Google Reviews -->
+    <section class="max-w-7xl mx-auto px-page-margin py-16 border-b border-light-outline-variant">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-label text-label-sm text-cobalt uppercase">GOOGLE REVIEWS • 4.9 / 5.0</span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface mt-1">Trusted by Repeat Collectors.</h2>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface-variant uppercase">428 VERIFIED REVIEWS</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="rounded-xl bg-light-surface-container-lowest p-8 flex flex-col justify-between gap-6">
+          <span class="font-label text-label-sm text-cobalt uppercase">GOOGLE REVIEW • ★★★★★</span>
+          <p class="font-headline text-headline-sm text-light-on-surface text-pretty">
+            “Eight years, four cars, zero compromises. ARZOO DEMO CAR is the only studio in London that treats classic coachwork with genuine patience.”
+          </p>
+          <div>
+            <div class="font-headline text-title-md text-light-on-surface">Arthur Pendelton</div>
+            <div class="font-label text-label-sm text-light-on-surface-variant uppercase mt-0.5">COLLECTOR • ASTON MARTIN &amp; JAGUAR</div>
+          </div>
+        </article>
+        <article class="rounded-xl bg-light-surface-container-low p-8 flex flex-col justify-between gap-6">
+          <span class="font-label text-label-sm text-cobalt uppercase">GOOGLE REVIEW • ★★★★★</span>
+          <p class="font-headline text-headline-sm text-light-on-surface text-pretty">
+            “Their IDA Master Detailers know air-cooled Porsche paint inside out. My 964 still beads water like glass two years later.”
+          </p>
+          <div>
+            <div class="font-headline text-title-md text-light-on-surface">Sebastian Cole</div>
+            <div class="font-label text-label-sm text-light-on-surface-variant uppercase mt-0.5">PORSCHE 964 CARRERA</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Open Positions -->
+    <section class="max-w-7xl mx-auto px-page-margin py-16 border-b border-light-outline-variant">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-label text-label-sm text-cobalt uppercase" data-design-text-token="label-sm">JOIN THE STUDIO</span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface mt-1" data-design-text-token="headline-lg">Open Studio Positions</h2>
+        </div>
+        <a href="contact.html" class="font-label text-label-md text-cobalt hover:underline uppercase" data-design-text-token="label-md">Send Portfolio / CV →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-xl bg-light-surface-container-low p-6 flex items-center justify-between gap-4">
+          <div>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">FULL-TIME • LONDON E14</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface mt-1" data-design-text-token="headline-sm">Senior Paint Correction Specialist</h3>
+          </div>
+          <a href="contact.html" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface hover:bg-cobalt hover:text-on-cobalt transition-colors duration-state-change ease-state-change" aria-label="Apply for Senior Paint Correction Specialist">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+        <div class="rounded-xl bg-light-surface-container-low p-6 flex items-center justify-between gap-4">
+          <div>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">FULL-TIME • LONDON E14</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface mt-1" data-design-text-token="headline-sm">PPF &amp; Ceramic Technician</h3>
+          </div>
+          <a href="contact.html" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface hover:bg-cobalt hover:text-on-cobalt transition-colors duration-state-change ease-state-change" aria-label="Apply for PPF &amp; Ceramic Technician">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio & Craft FAQ -->
+    <section class="max-w-7xl mx-auto px-page-margin py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4 flex flex-col gap-3">
+          <span class="font-label text-label-sm text-cobalt uppercase">STUDIO FAQ</span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">Standards &amp; Custody.</h2>
+        </div>
+        <div class="lg:col-span-8 flex flex-col gap-3">
+          <div class="faq-item rounded-xl bg-light-surface-container-lowest p-6">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="true">
+              <span class="font-headline text-title-md text-light-on-surface">Are vehicles fully insured while inside the London E14 studio?</span>
+              <span class="material-symbols-outlined text-cobalt transition-transform duration-200 rotate-180" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel pt-3 font-body text-body-md text-light-on-surface-variant">
+              Yes. Every vehicle in our custody is covered up to £2.5M under specialist motor-trade and enclosed-transit insurance, protected by 24/7 monitored CCTV.
+            </div>
+          </div>
+          <div class="faq-item rounded-xl bg-light-surface-container-low p-6">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-headline text-title-md text-light-on-surface">What certifications do ARZOO DEMO CAR detailers hold?</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-200" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel hidden pt-3 font-body text-body-md text-light-on-surface-variant">
+              All lead technicians are International Detailing Association (IDA) Certified &amp; Skills Validated, with manufacturer accreditation for 9H ceramic and self-healing PPF systems.
+            </div>
+          </div>
+          <div class="faq-item rounded-xl bg-light-surface-container-lowest p-6">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-headline text-title-md text-light-on-surface">How is the London E14 studio climate-controlled?</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-200" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel hidden pt-3 font-body text-body-md text-light-on-surface-variant">
+              Our curing bays maintain a constant 21°C temperature and 45% relative humidity with positive-pressure HEPA filtration to eliminate airborne dust during ceramic bonding.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Cobalt Footer -->
+  <footer class="bg-cobalt text-on-cobalt py-14">
+    <div class="max-w-7xl mx-auto px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-on-cobalt/20">
+        <div class="md:col-span-5 flex flex-col gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full border-2 border-on-cobalt" aria-hidden="true">
+              <span class="w-1.5 h-1.5 rounded-full bg-on-cobalt"></span>
+            </span>
+            <span class="font-headline text-title-md uppercase" data-design-text-token="title-md">ARZOO DEMO CAR</span>
+          </div>
+          <p class="font-label text-label-sm text-on-cobalt/85 uppercase max-w-sm" data-design-text-token="label-sm">
+            PREMIUM CAR WASH AND DETAILING SERVICES THAT RESTORE, PROTECT, AND SHINE. EXPERIENCE THE ULTIMATE CARE FOR YOUR VEHICLE.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-6">
+          <div>
+            <span class="font-label text-label-sm text-on-cobalt/90 uppercase" data-design-text-token="label-sm">Direct Studio Concierge</span>
+            <div class="font-headline text-headline-sm text-on-cobalt mt-1" data-design-text-token="headline-sm">hello@arzoodemocar.com</div>
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <ul class="flex flex-col gap-2 font-label text-label-sm uppercase">
+              <li><a href="index.html" class="hover:underline">Home</a></li>
+              <li><a href="services.html" class="hover:underline">Services</a></li>
+              <li><a href="contact.html" class="hover:underline">Book Now</a></li>
+              <li><a href="about.html" class="hover:underline">About Us</a></li>
+            </ul>
+            <ul class="flex flex-col gap-2 font-label text-label-sm uppercase">
+              <li><a href="quotes.html" class="hover:underline">Pricing &amp; Quotes</a></li>
+              <li><a href="our-work.html" class="hover:underline">Our Work</a></li>
+              <li><a href="contact.html" class="hover:underline">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-6">
+          <div>
+            <span class="font-label text-label-sm text-on-cobalt/90 uppercase" data-design-text-token="label-sm">Join Us</span>
+            <div class="mt-1">
+              <a href="about.html" class="font-label text-label-md text-on-cobalt underline uppercase" data-design-text-token="label-md">VIEW OPEN POSITIONS</a>
+            </div>
+          </div>
+          <div>
+            <span class="font-label text-label-sm text-on-cobalt/90 uppercase" data-design-text-token="label-sm">Studio Address</span>
+            <p class="font-label text-label-sm text-on-cobalt uppercase mt-1" data-design-text-token="label-sm">
+              123 EXPRESS WAY, AUTO DISTRICT, LONDON, E14 5RE, UNITED KINGDOM
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-label text-label-sm text-on-cobalt/80 uppercase">
+        <span>© 2026 ARZOO DEMO CAR STUDIO. ALL RIGHTS RESERVED.</span>
+        <span>MON–SAT: 08:00 – 19:00</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.faq-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        const panel = btn.nextElementSibling;
+        const icon = btn.querySelector('.material-symbols-outlined');
+        panel.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+        icon.classList.toggle('text-cobalt');
+        icon.classList.toggle('text-light-on-surface-variant');
+      });
+    });
+  </script>
+
+
+  <script src="assets/js/motion.js" defer></script>
+</body></html>
