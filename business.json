@@ -1,0 +1,550 @@
+{
+  "brand": {
+    "name": "ARZOO DEMO CAR",
+    "shortName": "ARZOO DEMO CAR",
+    "introText": "Arzoo Demo Car",
+    "logoImage": null,
+    "loadingLogo": null,
+    "logoWidth": 24,
+    "logoHeight": 24,
+    "favicon": null,
+    "colors": {
+      "primary": "#1456C6",
+      "obsidian": "#1C1D20",
+      "surface": "#E6E8ED",
+      "onSurface": "#191B22",
+      "onSurfaceVariant": "#5A5E6B",
+      "outlineVariant": "#C7CBD6"
+    },
+    "redirectSubpageReloadToHome": true,
+    "buttonCopyMap": {
+      "Book a Detail": "Book Now",
+      "Book a Details": "Book Now",
+      "Explore Services": "View Services",
+      "Get Instant Quote": "Get a Quote",
+      "Subscribe": "Join List",
+      "Request Proposal": "Send Request",
+      "Calculate Quote": "Estimate Now"
+    }
+  },
+  "business": {
+    "phone": "+91 6353390918",
+    "sms": "+91 6353390918",
+    "email": "hello@arzoodemocar.com",
+    "address": "123 Express Way, Auto District",
+    "cityState": "London, E14 5RE",
+    "country": "United Kingdom",
+    "hours": "MON–SAT: 08:00 – 19:00",
+    "established": "EST. 2016",
+    "copyright": "© 2026 ARZOO DEMO CAR STUDIO. ALL RIGHTS RESERVED.",
+    "mapsUrl": "https://maps.google.com/?q=123+Express+Way+London+E14+5RE",
+    "gmbUrl": "https://maps.google.com/?q=123+Express+Way+London+E14+5RE",
+    "social": {
+      "instagram": "",
+      "facebook": "",
+      "youtube": ""
+    },
+    "stats": {
+      "servicesCount": "30k+ Services",
+      "satisfactionPercent": "96%",
+      "satisfactionLabel": "CUSTOMER SATISFACTION",
+      "happyCustomers": "1,200+ HAPPY CUSTOMERS",
+      "rating": "4.9",
+      "reviewCount": "428"
+    },
+    "certifications": "IDA Master Detailers — Skills-validated technicians on every bay",
+    "warranties": "5-Year Infrared-Cured Ceramic Warranty"
+  },
+  "navigation": {
+    "items": [
+      { "label": "Home", "href": "index.html" },
+      { "label": "Services", "href": "services.html" },
+      { "label": "About Us", "href": "about.html" },
+      { "label": "Our Work", "href": "our-work.html" },
+      { "label": "Pricing", "href": "quotes.html" },
+      { "label": "Contact", "href": "contact.html" }
+    ],
+    "cta": { "label": "Book a Detail", "href": "contact.html" }
+  },
+  "seo": {
+    "defaultOgImage": "assets/images/home/image_8.jpg",
+    "pages": {
+      "index": {
+        "title": "ARZOO DEMO CAR — Flawless Finish For Your Car",
+        "description": "Studio detailing, multi-stage paint correction, and ceramic protection for discerning drivers."
+      },
+      "services": {
+        "title": "ARZOO DEMO CAR — Services",
+        "description": "Precision automotive detailing, decontamination wash, paint correction, and 9H ceramic protection."
+      },
+      "about": {
+        "title": "ARZOO DEMO CAR — About Us",
+        "description": "Forty-six years of automotive coachwork preservation, certified technicians, and climate-controlled bays."
+      },
+      "our-work": {
+        "title": "ARZOO DEMO CAR — Our Work",
+        "description": "Documented paint corrections, ceramic shields, and concours restorations under 6500K studio lighting."
+      },
+      "quotes": {
+        "title": "ARZOO DEMO CAR — Pricing & Quotes",
+        "description": "Transparent studio rates and interactive detailing quote builder with itemized vehicle class pricing."
+      },
+      "contact": {
+        "title": "ARZOO DEMO CAR — Book & Contact",
+        "description": "Reserve your climate-controlled studio bay or enclosed carrier pickup."
+      }
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "PROFESSIONAL DETAILING",
+      "headlineLines": [
+        { "text": "Flawless Finish", "muted": false },
+        { "text": "For Your car", "muted": false }
+      ],
+      "subheadline": "STUDIO DETAILING, CORRECTION, AND CERAMIC PROTECTION FOR DISCERNING DRIVERS.",
+      "carImage": "assets/images/home/hero-seamless.png",
+      "carAlt": "Classic 1960s cobalt blue four-door sedan in studio with hood, doors, and trunk open",
+      "carPosition": "object-center",
+      "ctaCardTitleLines": ["Restore the Shine.", "Elevate the Drive."],
+      "ctaLabel": "Explore Services",
+      "ctaHref": "services.html",
+      "sinceLabel": "(EST. 2016)"
+    },
+    "experience": {
+      "eyebrow": "SAVOR THE EXPERIENCE",
+      "headlineMuted": "Your Vehicle Deserves More Than",
+      "headlineBold": "a Quick Wash.",
+      "imageLeft": "assets/images/home/image_2.jpg",
+      "imageLeftAlt": "Detailer hand buffing metallic car hood with microfiber towel",
+      "highlights": [
+        { "idx": "01/04", "tag": "TREATED WITH CARE", "title": "Detail Focused 100% Premium" },
+        { "idx": "02/04", "tag": "PAINT DEPTH", "title": "Ultrasonic Clearcoat Mapping" },
+        { "idx": "03/04", "tag": "PURE WATER", "title": "Deionized Spot-Free Rinse" },
+        { "idx": "04/04", "tag": "CLIMATE BAY", "title": "Infrared Ceramic Curing" }
+      ],
+      "featureCard": {
+        "image": "assets/images/home/image_3.jpg",
+        "alt": "Hands gently wiping cobalt blue sports car fender",
+        "badge": "EXPERIENCE THE STANDARD",
+        "title": "Refined Finish, Thoughtful Care for — Every Detail.",
+        "ctaLabel": "Get Instant Quote",
+        "ctaHref": "quotes.html"
+      }
+    },
+    "servicesDeck": {
+      "eyebrow": "Services",
+      "headline": "Care That Goes Beyond the Surface.",
+      "subheadline": "Precision cleaning, paint correction, and ceramic protection executed in a controlled studio bay.",
+      "ctaLabel": "View all services",
+      "ctaHref": "services.html",
+      "items": [
+        {
+          "title": "Exterior Wash",
+          "description": "pH-neutral snow foam, iron decontamination, clay bar treatment, and spot-free air drying.",
+          "image": "assets/images/home/image_4.jpg",
+          "alt": "Foam lance exterior wash on white sports coupe"
+        },
+        {
+          "title": "Interior Care",
+          "description": "Deep steam sanitization, Alcantara brushing, and matte-finish leather conditioning.",
+          "image": "assets/images/home/image_5.jpg",
+          "alt": "Precision interior leather and console detailing"
+        },
+        {
+          "title": "Paint & Ceramic",
+          "description": "Multi-stage machine correction sealed beneath long-term hydrophobic ceramic protection.",
+          "image": "assets/images/home/image_6.jpg",
+          "alt": "Dual-action machine polishing on cobalt blue paint"
+        }
+      ]
+    },
+    "standard": {
+      "headline": "Detail Is Not an Extra. It's Our Standard.",
+      "eyebrow": "WHY US",
+      "image": "assets/images/home/image_7.jpg",
+      "alt": "Black-gloved detailer applying ceramic coating to cobalt blue paint",
+      "statImage": "assets/images/home/image_4.jpg",
+      "summary": "Care that focuses on the smallest details.",
+      "ctaHref": "about.html"
+    },
+    "process": {
+      "headline": "A better Finish, Crafted with Precision, Step by Step.",
+      "steps": [
+        { "num": "01", "label": "BOOKING" },
+        { "num": "02", "label": "ASSESSMENT" },
+        { "num": "03", "label": "DETAILING" },
+        { "num": "04", "label": "HANDOVER" }
+      ]
+    },
+    "subscribe": {
+      "headline": "Experience The ARZOO DEMO CAR Standard",
+      "subheadline": "EXCLUSIVE OFFERS & PRIORITY STUDIO BOOKING.",
+      "image": "assets/images/home/image_9.jpg",
+      "alt": "Water droplets beading on ceramic-coated cobalt blue paint",
+      "placeholder": "YOUR EMAIL",
+      "buttonLabel": "Subscribe",
+      "successMessage": "THANK YOU — YOU ARE ON THE PRIORITY STUDIO LIST."
+    }
+  },
+  "reviews": {
+    "rating": "4.9",
+    "reviewCount": "428",
+    "eyebrow": "Client Reviews",
+    "items": [
+      {
+        "quote": "Trusted by car enthusiasts who demand perfection. ARZOO DEMO CAR restored my vehicle with unmatched precision and attention to every single detail.",
+        "service": "Paint Protection",
+        "author": "Marcus Vance",
+        "vehicle": "Porsche 911 GT3",
+        "detail": "2-Stage Correction + Ceramic",
+        "photo": "assets/images/home/image_8.jpg",
+        "rating": 5,
+        "date": "2 weeks ago"
+      },
+      {
+        "quote": "After three years of track days, the correction and ceramic shield brought back deeper gloss and sharper clarity than factory delivery.",
+        "service": "Ceramic Coating",
+        "author": "Elena Rostova",
+        "vehicle": "Ferrari 296 GTB",
+        "detail": "9H Hydrophobic Shield",
+        "photo": "assets/images/home/image_7.jpg",
+        "rating": 5,
+        "date": "1 month ago"
+      },
+      {
+        "quote": "Their interior work saved original leather without any greasy shine — just crisp factory matte texture from dash to door cards.",
+        "service": "Interior Care",
+        "author": "Julian Thorne",
+        "vehicle": "Classic Grand Tourer",
+        "detail": "Concours Cabin Restoration",
+        "photo": "assets/images/home/image_5.jpg",
+        "rating": 5,
+        "date": "2 months ago"
+      },
+      {
+        "quote": "Bugs, road film, and rain just sheet straight off now. Washing my daily coupe takes ten minutes instead of an entire Sunday.",
+        "service": "Easy Wash",
+        "author": "Aarav Mehta",
+        "vehicle": "BMW M340i",
+        "detail": "Full Decon + Ceramic Coat",
+        "photo": "assets/images/home/image_4.jpg",
+        "rating": 5,
+        "date": "3 months ago"
+      },
+      {
+        "quote": "Every swirl mark under harsh studio LEDs vanished. In afternoon sunlight the metallic blue flake looks liquid.",
+        "service": "Paint Correction",
+        "author": "Rohan Kapoor",
+        "vehicle": "Audi RS5 Coupe",
+        "detail": "Multi-Stage Machine Polish",
+        "photo": "assets/images/home/image_6.jpg",
+        "rating": 5,
+        "date": "4 months ago"
+      },
+      {
+        "quote": "Zero rush, honest inspection, and punctual handover. Easily the cleanest detailing bay I have ever handed my keys to.",
+        "service": "Full Studio Detail",
+        "author": "Vikram Nair",
+        "vehicle": "Mercedes-AMG GT",
+        "detail": "Exterior + Interior Signature",
+        "photo": "assets/images/home/image_3.jpg",
+        "rating": 5,
+        "date": "5 months ago"
+      }
+    ]
+  },
+  "servicesPage": {
+    "eyebrow": "STUDIO DISCIPLINES • 01–04",
+    "headlineMuted": "Precision Care",
+    "headlineBold": "Beyond the Surface.",
+    "subheadline": "EVERY VEHICLE UNDERGOES ULTRASONIC PAINT DEPTH MAPPING AND DEIONIZED PREP BEFORE A SINGLE POLISHER TOUCHES THE CLEARCOAT.",
+    "hoverPresets": {
+      "all": {
+        "img": "assets/images/services/image_1.jpg",
+        "alt": "British racing green Porsche 911 GT3 inside ARZOO DEMO CAR detailing studio",
+        "badge": "SIGNATURE DISCIPLINE",
+        "title": "Multi-Stage Mirror Correction",
+        "price": "(FROM $690)"
+      },
+      "exterior": {
+        "img": "assets/images/home/image_4.jpg",
+        "alt": "Foam lance exterior wash on luxury white coupe",
+        "badge": "EXTERIOR WASH",
+        "title": "pH-Neutral Snow Foam & Decon",
+        "price": "(FROM $180)"
+      },
+      "correction": {
+        "img": "assets/images/home/image_6.jpg",
+        "alt": "Dual-action machine polishing on cobalt blue paintwork",
+        "badge": "PAINT CORRECTION",
+        "title": "Dual-Action Swirl Removal",
+        "price": "(FROM $490)"
+      },
+      "interior": {
+        "img": "assets/images/home/image_5.jpg",
+        "alt": "Precision interior leather and cockpit detailing",
+        "badge": "CABIN DETAILING",
+        "title": "Steam & Matte Leather Care",
+        "price": "(FROM $260)"
+      }
+    },
+    "protocol": {
+      "eyebrow": "STUDIO PROTOCOL",
+      "title": "Measured to the Micron.",
+      "description": "We log 48 clearcoat thickness readings per vehicle, ensuring safe defect removal without compromising OEM UV protection.",
+      "ctaLabel": "Build Instant Quote",
+      "ctaHref": "quotes.html"
+    },
+    "story": {
+      "eyebrow": "THE STORY BEHIND OUR PROTOCOL",
+      "headline": "Why We Never Rush a Clearcoat.",
+      "paragraphs": [
+        "Most high-volume washes treat paint as a commodity—using recycled water, stiff nylon brushes, and aggressive alkaline degreasers that silently strip factory UV inhibitors and leave microscopic spiderwebbing under sunlight.",
+        "Inside our climate-controlled bays, every wash begins with deionized 0-PPM water, snow-foam dwell chemistry, and dedicated microfiber weaves per panel—protecting delicate clearcoats and single-stage classic lacquers alike."
+      ]
+    },
+    "items": [
+      {
+        "category": "exterior",
+        "meta": "01 • EXTERIOR WASH & DECON • 3–4 HOURS",
+        "title": "Deep Clean & Decon Wash",
+        "description": "pH-neutral snow foam dwell, deionized spot-free rinse, iron fallout removal, fine-grade clay bar treatment, and deep wheel barrel decontamination.",
+        "priceLabel": "FROM $240",
+        "image": "assets/images/services/image_2.jpg",
+        "alt": "Deionized snow foam wash and wheel decontamination",
+        "ctaLabel": "Book Wash",
+        "ctaHref": "contact.html"
+      },
+      {
+        "category": "interior",
+        "meta": "02 • INTERIOR DETAIL • 4–5 HOURS",
+        "title": "Pure Comfort Cabin Restoration",
+        "description": "Dry-vapor steam sanitization, Alcantara suede brushing, pH-balanced leather nourishment, and matte OEM-finish UV trim protection.",
+        "priceLabel": "FROM $320",
+        "image": "assets/images/services/image_3.jpg",
+        "alt": "Interior leather conditioning and cockpit detail",
+        "ctaLabel": "Book Interior",
+        "ctaHref": "contact.html"
+      },
+      {
+        "category": "correction",
+        "meta": "03 • PAINT CORRECTION • 1.5 DAYS",
+        "title": "Two-Stage Mirror Correction",
+        "description": "48-point ultrasonic paint depth mapping followed by dual-stage rotary and orbital polishing to remove 85–95% of swirl marks and haze.",
+        "priceLabel": "FROM $690",
+        "image": "assets/images/services/image_4.jpg",
+        "alt": "Machine polishing clearcoat to optical mirror clarity",
+        "ctaLabel": "Book Correction",
+        "ctaHref": "contact.html"
+      },
+      {
+        "category": "correction",
+        "meta": "04 • CERAMIC & PPF • 2–3 DAYS",
+        "title": "5-Year Infrared Ceramic Shield",
+        "description": "9H SiO2 ceramic matrix cured under short-wave infrared lamps for extreme hydrophobic beading, chemical resistance, and deep liquid gloss.",
+        "priceLabel": "FROM $1,450",
+        "image": "assets/images/services/image_5.jpg",
+        "alt": "Infrared cured ceramic coating application",
+        "ctaLabel": "Book Ceramic",
+        "ctaHref": "contact.html"
+      }
+    ],
+    "reviewSectionHeadline": "Rated 4.9 / 5.0 Across Collectors.",
+    "reviewFeaturedQuote": "After a main dealer left buffer trails across my Taycan’s bonnet, ARZOO DEMO CAR mapped every panel and restored optical clarity better than factory.",
+    "reviewFeaturedAuthor": "Marcus Vance",
+    "reviewFeaturedTime": "2 DAYS AGO",
+    "reviewFeaturedImage": "assets/images/services/image_6.jpg",
+    "faqs": [
+      {
+        "q": "How do you ensure paint correction doesn’t thin my clearcoat?",
+        "a": "We take 48 ultrasonic paint depth readings before polishing and select the least aggressive pad-and-compound combination that removes 85–95% of defects while preserving OEM UV clearcoat thickness."
+      },
+      {
+        "q": "Can ceramic coating be applied over matte paint or stealth PPF?",
+        "a": "Yes. We use a dedicated low-sheen SiO2 formula engineered for matte finishes and satin paint protection film, adding hydrophobic protection without altering the factory satin luster."
+      },
+      {
+        "q": "How long does infrared curing take before I can drive in rain?",
+        "a": "Short-wave infrared lamps cure the ceramic matrix in our climate-controlled bay before handover, so your vehicle is weather-ready the moment it leaves the studio."
+      },
+      {
+        "q": "Do you service classic single-stage lacquer finishes?",
+        "a": "Absolutely. Classic single-stage paint is gently nourished with non-abrasive glaze oils and hand-polished to preserve original patina and depth."
+      }
+    ],
+    "bottomCta": {
+      "eyebrow": "CUSTOM FLEET & CONCOURS",
+      "headline": "Configure Your Exact Package & Quote",
+      "buttonLabel": "Open Quote Calculator",
+      "buttonHref": "quotes.html"
+    }
+  },
+  "aboutPage": {
+    "eyebrow": "ESTABLISHED 2016 • PRECISION COACHWORK STUDIO",
+    "headline": "Crafted for Optical Perfection.",
+    "subheadline": "Founded as a two-bay preservation workshop, ARZOO DEMO CAR has evolved into an architectural detailing studio trusted by daily drivers and collectors alike.",
+    "heroImage": "assets/images/about/image_1.jpg",
+    "storyEyebrow": "OUR ORIGIN STORY",
+    "storyHeadline": "Built on Patient Handwork.",
+    "storyParagraphs": [
+      "Before modern ceramic chemistry existed, true preservation meant patient handwork—feeding natural hides, reviving delicate lacquers, and inspecting every reflection under calibrated light.",
+      "Today we pair those traditional craft habits with ultrasonic depth gauges, 0-PPM deionized water filtration, and infrared-cured SiO2 coatings inside dust-controlled bays."
+    ],
+    "teamImage": "assets/images/about/image_2.jpg",
+    "studioImage": "assets/images/about/image_3.jpg",
+    "faqs": [
+      {
+        "q": "Are vehicles fully insured while inside the studio?",
+        "a": "Yes. Every vehicle in our custody is covered under specialist motor-trade and enclosed-transit insurance, protected by 24/7 monitored security."
+      },
+      {
+        "q": "What certifications do ARZOO DEMO CAR detailers hold?",
+        "a": "All lead technicians are International Detailing Association (IDA) Certified & Skills Validated, with manufacturer accreditation for 9H ceramic and self-healing PPF systems."
+      },
+      {
+        "q": "How is the studio climate-controlled?",
+        "a": "Our curing bays maintain a constant 21°C temperature and 45% relative humidity with positive-pressure HEPA filtration to eliminate airborne dust during ceramic bonding."
+      }
+    ]
+  },
+  "ourWorkPage": {
+    "eyebrow": "STUDIO ARCHIVE • 30K+ VEHICLES",
+    "headline": "Craft Proven Under Studio Light.",
+    "subheadline": "SELECTED RESTORATIONS, MULTI-STAGE PAINT CORRECTIONS, AND CERAMIC COMMISSIONS COMPLETED AT OUR STUDIO.",
+    "projects": [
+      {
+        "category": "correction",
+        "metric": "97 GU • 28 HRS",
+        "tag": "CORRECTION & CERAMIC",
+        "title": "Porsche 911 GT3 Touring",
+        "image": "assets/images/work/image_1.jpg",
+        "spec": "2-Stage Correction • 9H Ceramic",
+        "metrics": "97 GU Gloss • 48-Point Depth Log",
+        "note": "Removed transit-wrap adhesive ghosts and dealership wash marring before infrared ceramic curing."
+      },
+      {
+        "category": "ceramic",
+        "metric": "96 GU • 32 HRS",
+        "tag": "CORRECTION & CERAMIC",
+        "title": "Aston Martin Vantage",
+        "image": "assets/images/work/image_2.jpg",
+        "spec": "Full Body Correction • 5-Yr Ceramic",
+        "metrics": "96 GU Gloss • 0-PPM Prep",
+        "note": "Deep metallic flake clarity restored across bonnet, doors, and rear haunches."
+      },
+      {
+        "category": "classic",
+        "metric": "94 GU • 40 HRS",
+        "tag": "CLASSIC & CABIN",
+        "title": "1974 Grand Tourer",
+        "image": "assets/images/work/image_3.jpg",
+        "spec": "Single-Stage Lacquer • Hide Care",
+        "metrics": "94 GU Gloss • Concours Prep",
+        "note": "Non-abrasive oil glaze nourishment preserving original lacquer thickness and patina."
+      },
+      {
+        "category": "ceramic",
+        "metric": "98 GU • 36 HRS",
+        "tag": "PPF & CERAMIC",
+        "title": "Ferrari 296 GTB",
+        "image": "assets/images/work/image_4.jpg",
+        "spec": "Front Track PPF • 9H Shield",
+        "metrics": "98 GU Gloss • Wrapped Edges",
+        "note": "Optically invisible self-healing urethane film sealed under hydrophobic SiO2 coating."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Do I receive the paint depth and gloss meter report at handover?",
+        "a": "Yes. Every correction commission includes a printed and digital 48-point ultrasonic thickness log and before/after Gloss Unit comparison."
+      },
+      {
+        "q": "How should I maintain my ceramic-coated car after leaving the studio?",
+        "a": "Use a pH-neutral snow foam and two-bucket microfiber wash, avoiding automated brush washes. We also provide a complimentary 30-day studio checkup."
+      },
+      {
+        "q": "Can I visit the studio to inspect a current commission?",
+        "a": "Yes—studio walkarounds are welcome Monday to Saturday by appointment so our lead detailer can step away from the bay to meet you."
+      }
+    ]
+  },
+  "quotesPage": {
+    "eyebrow": "TRANSPARENT STUDIO RATES",
+    "headline": "Bespoke Care, Itemized to the Dollar.",
+    "subheadline": "SELECT A CORE STUDIO PACKAGE BELOW OR CONFIGURE YOUR VEHICLE CLASS AND PROTECTIVE ADD-ONS IN THE LIVE QUOTE STUDIO.",
+    "packages": [
+      {
+        "badge": "01 • ESSENTIAL",
+        "name": "Essential Studio Detail",
+        "price": 240,
+        "priceDisplay": "$240",
+        "time": "4 Hours",
+        "description": "Deionized snow-foam wash, iron decon, interior steam clean, and 6-month SiO2 sealant.",
+        "featured": false
+      },
+      {
+        "badge": "02 • SIGNATURE",
+        "name": "Signature Correction",
+        "price": 690,
+        "priceDisplay": "$690",
+        "time": "1.5 Days",
+        "description": "48-point depth log, two-stage machine polish removing 85–95% of swirls, and 2-year ceramic.",
+        "featured": true
+      },
+      {
+        "badge": "03 • CONCIERGE",
+        "name": "Concierge Ceramic",
+        "price": 1450,
+        "priceDisplay": "$1,450",
+        "time": "3 Days",
+        "description": "Multi-stage jewelling polish, 5-year infrared-cured 9H ceramic, wheel & glass seal.",
+        "featured": false
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is the online quote binding or does it change at drop-off?",
+        "a": "Your quote is locked once we confirm your vehicle class. If pre-service inspection reveals deep scratches or heavy tree sap requiring extra hours, we seek written approval before proceeding."
+      },
+      {
+        "q": "How does the 20% bay reservation deposit work?",
+        "a": "A 20% deposit secures your dedicated climate-controlled bay and technician hours. The remaining 80% balance is settled only after your final 6500K inspection walkaround at handover."
+      },
+      {
+        "q": "What does the 5-year ceramic warranty cover?",
+        "a": "It covers coating adhesion, UV oxidation resistance, and hydrophobic performance for 60 months, backed by an optional annual studio top-up inspection."
+      }
+    ]
+  },
+  "contactPage": {
+    "eyebrow": "STUDIO RESERVATION",
+    "headline": "Reserve Your Studio Bay.",
+    "subheadline": "BOOK A DEDICATED CLIMATE-CONTROLLED BAY OR SCHEDULE ENCLOSED CARRIER PICKUP.",
+    "studioImage": "assets/images/contact/image_1.jpg",
+    "teamImage": "assets/images/contact/image_2.jpg",
+    "successMessage": "RESERVATION RECEIVED — OUR CONCIERGE WILL CONFIRM YOUR BAY WITHIN 1 HOUR.",
+    "faqs": [
+      {
+        "q": "How far in advance should I book a ceramic or correction slot?",
+        "a": "We recommend booking 7–10 days ahead for multi-day correction or ceramic bays, though same-week openings are occasionally available for Essential Details."
+      },
+      {
+        "q": "Do I need to wash my car before dropping it off?",
+        "a": "Not at all—every booking starts with our full pH-neutral snow foam dwell and chemical decontamination wash inside the bay."
+      },
+      {
+        "q": "How does enclosed carrier pickup and return work?",
+        "a": "Our insured single-car enclosed transporter collects from your home or office and returns your vehicle sealed in a breathable dust cover."
+      }
+    ]
+  },
+  "footer": {
+    "description": "STUDIO DETAILING, CERAMIC COATING & PAINT RESTORATION.",
+    "conciergeLabel": "Direct Studio Concierge",
+    "joinLabel": "Join Us",
+    "joinLinkLabel": "VIEW OPEN POSITIONS",
+    "joinHref": "about.html",
+    "addressLabel": "Studio Address"
+  }
+}

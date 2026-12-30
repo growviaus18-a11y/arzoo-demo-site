@@ -1,0 +1,485 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "business.schema.json",
+  "title": "Master Automotive Detailing Website Configuration",
+  "type": "object",
+  "required": ["brand", "business", "navigation", "seo", "home", "reviews", "footer"],
+  "properties": {
+    "brand": {
+      "type": "object",
+      "required": ["name", "shortName"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "shortName": { "type": "string", "minLength": 1 },
+        "introText": { "type": ["string", "null"] },
+        "logoImage": { "type": ["string", "null"] },
+        "loadingLogo": { "type": ["string", "null"] },
+        "logoWidth": { "type": "number", "minimum": 12, "maximum": 240 },
+        "logoHeight": { "type": "number", "minimum": 12, "maximum": 120 },
+        "favicon": { "type": ["string", "null"] },
+        "colors": {
+          "type": "object",
+          "properties": {
+            "primary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "obsidian": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "surface": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "onSurface": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "onSurfaceVariant": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "outlineVariant": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+          }
+        },
+        "redirectSubpageReloadToHome": { "type": "boolean" },
+        "buttonCopyMap": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "business": {
+      "type": "object",
+      "properties": {
+        "phone": { "type": ["string", "null"] },
+        "sms": { "type": ["string", "null"] },
+        "email": { "type": ["string", "null"] },
+        "address": { "type": ["string", "null"] },
+        "cityState": { "type": ["string", "null"] },
+        "country": { "type": ["string", "null"] },
+        "hours": { "type": ["string", "null"] },
+        "established": { "type": ["string", "null"] },
+        "copyright": { "type": ["string", "null"] },
+        "mapsUrl": { "type": ["string", "null"] },
+        "gmbUrl": { "type": ["string", "null"] },
+        "social": {
+          "type": "object",
+          "properties": {
+            "instagram": { "type": ["string", "null"] },
+            "facebook": { "type": ["string", "null"] },
+            "youtube": { "type": ["string", "null"] }
+          }
+        },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "servicesCount": { "type": ["string", "null"] },
+            "satisfactionPercent": { "type": ["string", "null"] },
+            "satisfactionLabel": { "type": ["string", "null"] },
+            "happyCustomers": { "type": ["string", "null"] },
+            "rating": { "type": ["string", "null"] },
+            "reviewCount": { "type": ["string", "null"] }
+          }
+        },
+        "certifications": { "type": ["string", "null"] },
+        "warranties": { "type": ["string", "null"] }
+      }
+    },
+    "navigation": {
+      "type": "object",
+      "required": ["items", "cta"],
+      "properties": {
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["label", "href"],
+            "properties": {
+              "label": { "type": "string" },
+              "href": { "type": "string" }
+            }
+          }
+        },
+        "cta": {
+          "type": "object",
+          "required": ["label", "href"],
+          "properties": {
+            "label": { "type": "string" },
+            "href": { "type": "string" }
+          }
+        }
+      }
+    },
+    "seo": {
+      "type": "object",
+      "properties": {
+        "defaultOgImage": { "type": ["string", "null"] },
+        "pages": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["title", "description"],
+            "properties": {
+              "title": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "home": {
+      "type": "object",
+      "properties": {
+        "hero": {
+          "type": "object",
+          "properties": {
+            "eyebrow": { "type": ["string", "null"] },
+            "headlineLines": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["text"],
+                "properties": {
+                  "text": { "type": "string" },
+                  "muted": { "type": "boolean" }
+                }
+              }
+            },
+            "subheadline": { "type": ["string", "null"] },
+            "carImage": { "type": "string" },
+            "carAlt": { "type": "string" },
+            "carPosition": { "type": "string" },
+            "ctaCardTitleLines": { "type": "array", "items": { "type": "string" } },
+            "ctaLabel": { "type": "string" },
+            "ctaHref": { "type": "string" },
+            "sinceLabel": { "type": ["string", "null"] }
+          }
+        },
+        "experience": {
+          "type": "object",
+          "properties": {
+            "eyebrow": { "type": ["string", "null"] },
+            "headlineMuted": { "type": ["string", "null"] },
+            "headlineBold": { "type": "string" },
+            "imageLeft": { "type": "string" },
+            "imageLeftAlt": { "type": "string" },
+            "highlights": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["idx", "tag", "title"],
+                "properties": {
+                  "idx": { "type": "string" },
+                  "tag": { "type": "string" },
+                  "title": { "type": "string" }
+                }
+              }
+            },
+            "featureCard": {
+              "type": "object",
+              "properties": {
+                "image": { "type": "string" },
+                "alt": { "type": "string" },
+                "badge": { "type": ["string", "null"] },
+                "title": { "type": "string" },
+                "ctaLabel": { "type": "string" },
+                "ctaHref": { "type": "string" }
+              }
+            }
+          }
+        },
+        "servicesDeck": {
+          "type": "object",
+          "properties": {
+            "eyebrow": { "type": ["string", "null"] },
+            "headline": { "type": "string" },
+            "subheadline": { "type": ["string", "null"] },
+            "ctaLabel": { "type": "string" },
+            "ctaHref": { "type": "string" },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["title", "description", "image"],
+                "properties": {
+                  "title": { "type": "string" },
+                  "description": { "type": "string" },
+                  "image": { "type": "string" },
+                  "alt": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "standard": {
+          "type": "object",
+          "properties": {
+            "headline": { "type": "string" },
+            "eyebrow": { "type": ["string", "null"] },
+            "image": { "type": "string" },
+            "alt": { "type": "string" },
+            "statImage": { "type": "string" },
+            "summary": { "type": "string" },
+            "ctaHref": { "type": "string" }
+          }
+        },
+        "process": {
+          "type": "object",
+          "properties": {
+            "headline": { "type": "string" },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["num", "label"],
+                "properties": {
+                  "num": { "type": "string" },
+                  "label": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "subscribe": {
+          "type": "object",
+          "properties": {
+            "headline": { "type": "string" },
+            "subheadline": { "type": ["string", "null"] },
+            "image": { "type": "string" },
+            "alt": { "type": "string" },
+            "placeholder": { "type": "string" },
+            "buttonLabel": { "type": "string" },
+            "successMessage": { "type": "string" }
+          }
+        }
+      }
+    },
+    "reviews": {
+      "type": "object",
+      "properties": {
+        "rating": { "type": ["string", "null"] },
+        "reviewCount": { "type": ["string", "null"] },
+        "eyebrow": { "type": ["string", "null"] },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["quote", "author"],
+            "properties": {
+              "quote": { "type": "string" },
+              "service": { "type": ["string", "null"] },
+              "author": { "type": "string" },
+              "vehicle": { "type": ["string", "null"] },
+              "detail": { "type": ["string", "null"] },
+              "photo": { "type": ["string", "null"] },
+              "rating": { "type": "integer", "minimum": 1, "maximum": 5 },
+              "date": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "servicesPage": {
+      "type": "object",
+      "properties": {
+        "eyebrow": { "type": ["string", "null"] },
+        "headlineMuted": { "type": ["string", "null"] },
+        "headlineBold": { "type": "string" },
+        "subheadline": { "type": ["string", "null"] },
+        "hoverPresets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["img", "title"],
+            "properties": {
+              "img": { "type": "string" },
+              "alt": { "type": "string" },
+              "badge": { "type": "string" },
+              "title": { "type": "string" },
+              "price": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "protocol": {
+          "type": "object",
+          "properties": {
+            "eyebrow": { "type": "string" },
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "ctaLabel": { "type": "string" },
+            "ctaHref": { "type": "string" }
+          }
+        },
+        "story": {
+          "type": "object",
+          "properties": {
+            "eyebrow": { "type": "string" },
+            "headline": { "type": "string" },
+            "paragraphs": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["category", "title", "description", "image"],
+            "properties": {
+              "category": { "type": "string" },
+              "meta": { "type": "string" },
+              "title": { "type": "string" },
+              "description": { "type": "string" },
+              "priceLabel": { "type": ["string", "null"] },
+              "image": { "type": "string" },
+              "alt": { "type": "string" },
+              "ctaLabel": { "type": "string" },
+              "ctaHref": { "type": "string" }
+            }
+          }
+        },
+        "reviewSectionHeadline": { "type": ["string", "null"] },
+        "reviewFeaturedQuote": { "type": ["string", "null"] },
+        "reviewFeaturedAuthor": { "type": ["string", "null"] },
+        "reviewFeaturedTime": { "type": ["string", "null"] },
+        "reviewFeaturedImage": { "type": ["string", "null"] },
+        "faqs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["q", "a"],
+            "properties": {
+              "q": { "type": "string" },
+              "a": { "type": "string" }
+            }
+          }
+        },
+        "bottomCta": {
+          "type": "object",
+          "properties": {
+            "eyebrow": { "type": "string" },
+            "headline": { "type": "string" },
+            "buttonLabel": { "type": "string" },
+            "buttonHref": { "type": "string" }
+          }
+        }
+      }
+    },
+    "aboutPage": {
+      "type": "object",
+      "properties": {
+        "eyebrow": { "type": ["string", "null"] },
+        "headline": { "type": "string" },
+        "subheadline": { "type": ["string", "null"] },
+        "heroImage": { "type": "string" },
+        "storyEyebrow": { "type": "string" },
+        "storyHeadline": { "type": "string" },
+        "storyParagraphs": { "type": "array", "items": { "type": "string" } },
+        "teamImage": { "type": "string" },
+        "studioImage": { "type": "string" },
+        "faqs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["q", "a"],
+            "properties": {
+              "q": { "type": "string" },
+              "a": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "ourWorkPage": {
+      "type": "object",
+      "properties": {
+        "eyebrow": { "type": ["string", "null"] },
+        "headline": { "type": "string" },
+        "subheadline": { "type": ["string", "null"] },
+        "projects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["category", "title", "image"],
+            "properties": {
+              "category": { "type": "string" },
+              "metric": { "type": "string" },
+              "tag": { "type": "string" },
+              "title": { "type": "string" },
+              "image": { "type": "string" },
+              "spec": { "type": "string" },
+              "metrics": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "faqs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["q", "a"],
+            "properties": {
+              "q": { "type": "string" },
+              "a": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "quotesPage": {
+      "type": "object",
+      "properties": {
+        "eyebrow": { "type": ["string", "null"] },
+        "headline": { "type": "string" },
+        "subheadline": { "type": ["string", "null"] },
+        "packages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "price", "priceDisplay"],
+            "properties": {
+              "badge": { "type": "string" },
+              "name": { "type": "string" },
+              "price": { "type": "number" },
+              "priceDisplay": { "type": "string" },
+              "time": { "type": "string" },
+              "description": { "type": "string" },
+              "featured": { "type": "boolean" }
+            }
+          }
+        },
+        "faqs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["q", "a"],
+            "properties": {
+              "q": { "type": "string" },
+              "a": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "contactPage": {
+      "type": "object",
+      "properties": {
+        "eyebrow": { "type": ["string", "null"] },
+        "headline": { "type": "string" },
+        "subheadline": { "type": ["string", "null"] },
+        "studioImage": { "type": "string" },
+        "teamImage": { "type": "string" },
+        "successMessage": { "type": "string" },
+        "faqs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["q", "a"],
+            "properties": {
+              "q": { "type": "string" },
+              "a": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "footer": {
+      "type": "object",
+      "properties": {
+        "description": { "type": ["string", "null"] },
+        "conciergeLabel": { "type": ["string", "null"] },
+        "joinLabel": { "type": ["string", "null"] },
+        "joinLinkLabel": { "type": ["string", "null"] },
+        "joinHref": { "type": ["string", "null"] },
+        "addressLabel": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

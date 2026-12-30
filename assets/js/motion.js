@@ -1,5 +1,9 @@
-// Arzoo Demo Car — Scroll Reveal & Slide Transition Engine
+// Scroll Reveal, Logo Aperture Intro & Dynamic Config Engine
 (function () {
+  const cfg = window.__BUSINESS_CONFIG__ || {};
+  const brand = cfg.brand || {};
+  const biz = cfg.business || {};
+
   // Always start at the top on refresh; if refreshing a sub-page, redirect to Home with intro animation
   if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
@@ -8,7 +12,7 @@
   const isReload = (navEntry && navEntry.type === 'reload') || (performance.navigation && performance.navigation.type === 1);
   const currentFile = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const isHomePage = currentFile === '' || currentFile === 'index.html' || currentFile === '/';
-  if (isReload && !isHomePage) {
+  if (isReload && !isHomePage && cfg.redirectSubpageReloadToHome !== false) {
     location.replace('index.html');
     return;
   }
@@ -20,12 +24,15 @@
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) return;
 
-  // Choreographed Logo Animation → Aperture Reveal (single-SVG 1:1 locked space)
+  // Choreographed Logo Animation → Aperture Reveal (supports custom image logo OR geometric SVG emblem)
   const pageName = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (pageName === 'index.html' || pageName === '' || pageName === '/') {
     const ringLen = 2 * Math.PI * 46; // ~289.03
     const legLen = Math.hypot(20, 44); // ~48.33
     const barLen = 25;
+    const curtainColor = (brand.colors && brand.colors.primary) || '#1456C6';
+    const wordmarkText = brand.introText || brand.name || 'Arzoo Demo Car';
+    const customLogo = brand.loadingLogo || null;
 
     const curtain = document.createElement('div');
     curtain.className = 'arzoo-curtain';
@@ -38,7 +45,14 @@
             <circle id="arzooCutoutCircle" cx="720" cy="450" r="0" fill="#000000"/>
           </mask>
         </defs>
-        <rect x="-4000" y="-4000" width="10000" height="10000" fill="#1456C6" mask="url(#arzooLogoMask)"/>
+        <rect x="-4000" y="-4000" width="10000" height="10000" fill="${curtainColor}" mask="url(#arzooLogoMask)"/>
+        ${customLogo ? `
+        <g id="arzooEmblem" transform="translate(720 450) scale(1)">
+          <circle id="arzooRing" cx="0" cy="0" r="54" fill="none" stroke="#FFFFFF" stroke-width="2.4"
+            stroke-linecap="round" transform="rotate(-90)"
+            stroke-dasharray="${2 * Math.PI * 54}" stroke-dashoffset="${2 * Math.PI * 54}"/>
+          <image id="arzooCustomLogoImg" href="${customLogo}" x="-38" y="-38" width="76" height="76" preserveAspectRatio="xMidYMid meet" opacity="0"/>
+        </g>` : `
         <g id="arzooEmblem" transform="translate(720 450) scale(1)">
           <!-- 1. Outer tachometer ring sweeps 360° from 12 o'clock -->
           <circle id="arzooRing" cx="0" cy="0" r="46" fill="none" stroke="#FFFFFF" stroke-width="3.2"
@@ -56,22 +70,27 @@
             stroke-linecap="round" stroke-dasharray="${barLen / 2}" stroke-dashoffset="${barLen / 2}"/>
           <!-- 4. Apex ignition dot pops crisply into place -->
           <circle id="arzooDot" cx="0" cy="-12" r="0" fill="#FFFFFF"/>
-        </g>
+        </g>`}
       </svg>
-      <span id="arzooPortalWordmark" class="arzoo-portal-wordmark" style="opacity: 0;">Arzoo Demo Car</span>
+      <span id="arzooPortalWordmark" class="arzoo-portal-wordmark" style="opacity: 0;"></span>
     `;
+    const wmNode = curtain.querySelector('#arzooPortalWordmark');
+    if (wmNode) wmNode.textContent = wordmarkText;
     document.body.appendChild(curtain);
     document.documentElement.style.overflow = 'hidden';
 
     const circle = document.getElementById('arzooCutoutCircle');
     const emblem = document.getElementById('arzooEmblem');
     const ring = document.getElementById('arzooRing');
+    const customImg = document.getElementById('arzooCustomLogoImg');
     const legL = document.getElementById('arzooLegL');
     const legR = document.getElementById('arzooLegR');
     const barL = document.getElementById('arzooBarL');
     const barR = document.getElementById('arzooBarR');
     const dot = document.getElementById('arzooDot');
     const wordmark = document.getElementById('arzooPortalWordmark');
+    const activeRingLen = customLogo ? 2 * Math.PI * 54 : ringLen;
+    const baseRadius = customLogo ? 54 : 46;
 
     const clamp = (v) => Math.max(0, Math.min(1, v));
     const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
@@ -88,25 +107,30 @@
     const tick = (now) => {
       const t = now - start;
 
-      // Stage 1 (0–460ms): Outer ring sweeps 360° clockwise like a tachometer dial
+      // Stage 1 (0–460ms): Outer ring sweeps 360° clockwise
       const pRing = easeOutExpo(clamp(t / 460));
-      ring?.setAttribute('stroke-dashoffset', (ringLen * (1 - pRing)).toFixed(2));
+      ring?.setAttribute('stroke-dashoffset', (activeRingLen * (1 - pRing)).toFixed(2));
 
-      // Stage 2 (260–640ms): Both A legs sweep upward simultaneously to meet at the apex
-      const pLegs = easeOutCubic(clamp((t - 260) / 380));
-      const legOffset = (legLen * (1 - pLegs)).toFixed(2);
-      legL?.setAttribute('stroke-dashoffset', legOffset);
-      legR?.setAttribute('stroke-dashoffset', legOffset);
+      if (customImg) {
+        const pImg = easeOutCubic(clamp((t - 180) / 480));
+        customImg.setAttribute('opacity', pImg.toFixed(3));
+      } else {
+        // Stage 2 (260–640ms): Both A legs sweep upward simultaneously to meet at the apex
+        const pLegs = easeOutCubic(clamp((t - 260) / 380));
+        const legOffset = (legLen * (1 - pLegs)).toFixed(2);
+        legL?.setAttribute('stroke-dashoffset', legOffset);
+        legR?.setAttribute('stroke-dashoffset', legOffset);
 
-      // Stage 3 (520–760ms): Crossbar draws outward symmetrically from center
-      const pBar = easeOutCubic(clamp((t - 520) / 240));
-      const barOffset = ((barLen / 2) * (1 - pBar)).toFixed(2);
-      barL?.setAttribute('stroke-dashoffset', barOffset);
-      barR?.setAttribute('stroke-dashoffset', barOffset);
+        // Stage 3 (520–760ms): Crossbar draws outward symmetrically from center
+        const pBar = easeOutCubic(clamp((t - 520) / 240));
+        const barOffset = ((barLen / 2) * (1 - pBar)).toFixed(2);
+        barL?.setAttribute('stroke-dashoffset', barOffset);
+        barR?.setAttribute('stroke-dashoffset', barOffset);
 
-      // Stage 4 (620–860ms): Ignition dot snaps in + hairline wordmark fades up
-      const pDot = clamp((t - 620) / 240);
-      dot?.setAttribute('r', (Math.max(0, easeOutBack(pDot)) * 3.0).toFixed(2));
+        // Stage 4 (620–860ms): Ignition dot snaps in
+        const pDot = clamp((t - 620) / 240);
+        dot?.setAttribute('r', (Math.max(0, easeOutBack(pDot)) * 3.0).toFixed(2));
+      }
 
       if (wordmark && t >= 560 && t < 1040) {
         const pW = easeOutCubic(clamp((t - 560) / 320));
@@ -114,12 +138,12 @@
         wordmark.style.transform = `translate3d(-50%, ${((1 - pW) * 8).toFixed(1)}px, 0)`;
       }
 
-      // Stage 5 (1040–1740ms): After the completed logo holds briefly, aperture opens 1:1 from inside the ring
+      // Stage 5 (1040–1740ms): Aperture opens 1:1 from inside the ring
       if (t >= 1040 && t <= 1740) {
         const p = easeInOutQuart(clamp((t - 1040) / 700));
         const radius = p * 980;
         circle?.setAttribute('r', radius.toFixed(1));
-        const eScale = 1 + radius / 46;
+        const eScale = 1 + radius / baseRadius;
         emblem?.setAttribute('transform', `translate(720 450) scale(${eScale.toFixed(3)})`);
         emblem?.setAttribute('opacity', String(Math.max(0, 1 - p * 2.8)));
         if (wordmark) wordmark.style.opacity = String(Math.max(0, 1 - p * 4.5));
@@ -214,7 +238,7 @@
   });
 
   // 1. Upgrade every button label with punchier copy + 21st.dev dual-line roll animation
-  const copyMap = {
+  const copyMap = cfg.buttonCopyMap || {
     'Book a Detail': 'Book Now',
     'Book a Details': 'Book Now',
     'Explore Services': 'View Services',
@@ -269,27 +293,44 @@
     headerRow.appendChild(burger);
 
     const current = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-    const links = [
-      { num: '01', href: 'index.html', label: 'Home' },
-      { num: '02', href: 'services.html', label: 'Services' },
-      { num: '03', href: 'about.html', label: 'About Us' },
-      { num: '04', href: 'our-work.html', label: 'Our Work' },
-      { num: '05', href: 'quotes.html', label: 'Pricing' },
-      { num: '06', href: 'contact.html', label: 'Contact' }
-    ];
+    const links = (cfg.navigation && Array.isArray(cfg.navigation.items) && cfg.navigation.items.length)
+      ? cfg.navigation.items.map((item, idx) => ({
+          num: String(idx + 1).padStart(2, '0'),
+          href: item.href,
+          label: item.label
+        }))
+      : [
+          { num: '01', href: 'index.html', label: 'Home' },
+          { num: '02', href: 'services.html', label: 'Services' },
+          { num: '03', href: 'about.html', label: 'About Us' },
+          { num: '04', href: 'our-work.html', label: 'Our Work' },
+          { num: '05', href: 'quotes.html', label: 'Pricing' },
+          { num: '06', href: 'contact.html', label: 'Contact' }
+        ];
+
+    const ctaHref = (cfg.navigation && cfg.navigation.cta && cfg.navigation.cta.href) || 'contact.html';
+    const ctaLabel = (cfg.navigation && cfg.navigation.cta && cfg.navigation.cta.label) || 'Book a Detail';
+    const phoneDisplay = biz.phone || '';
+    const phoneHref = biz.phoneHref || (phoneDisplay ? `tel:${phoneDisplay.replace(/[^\d+]/g, '')}` : '');
 
     const overlay = document.createElement('div');
     overlay.className = 'arzoo-menu-overlay';
     overlay.setAttribute('aria-hidden', 'true');
     overlay.innerHTML = `
       <nav class="arzoo-menu-links" aria-label="Mobile navigation">
-        ${links.map(l => `<a href="${l.href}" ${(current === l.href || (l.href === 'index.html' && current === '')) ? 'aria-current="page"' : ''}><span class="m-label">${l.label}</span><span class="m-num">${l.num}</span></a>`).join('')}
+        ${links.map(l => `<a href="${l.href}" ${(current === l.href || (l.href === 'index.html' && current === '')) ? 'aria-current="page"' : ''}><span class="m-label"></span><span class="m-num">${l.num}</span></a>`).join('')}
       </nav>
       <div class="arzoo-menu-footer">
-        <a href="contact.html" class="arzoo-menu-book">Book a Detail</a>
-        <a href="tel:+916353390918" class="arzoo-menu-phone">CALL: +91 6353390918</a>
+        <a href="${ctaHref}" class="arzoo-menu-book"></a>
+        ${phoneDisplay ? `<a href="${phoneHref}" class="arzoo-menu-phone"></a>` : ''}
       </div>
     `;
+    const mLabels = overlay.querySelectorAll('.m-label');
+    links.forEach((l, i) => { if (mLabels[i]) mLabels[i].textContent = l.label; });
+    const bookEl = overlay.querySelector('.arzoo-menu-book');
+    if (bookEl) bookEl.textContent = ctaLabel;
+    const phoneEl = overlay.querySelector('.arzoo-menu-phone');
+    if (phoneEl) phoneEl.textContent = `CALL: ${phoneDisplay}`;
     document.body.appendChild(overlay);
 
     // Apply center-out TextRoll wave to mobile menu items too
@@ -351,7 +392,7 @@
     const featTitle = featuredCard?.querySelector('.bg-cobalt p');
     const featPrice = featuredCard?.querySelector('span.tabular-nums');
 
-    const presets = {
+    const presets = (cfg.servicesPage && cfg.servicesPage.hoverPresets) || {
       all: {
         img: 'assets/images/services/image_1.jpg',
         alt: 'British racing green Porsche 911 GT3 inside ARZOO DEMO CAR detailing studio',
@@ -476,7 +517,9 @@
     const rows = Array.from(deck.querySelectorAll('.svc-row'));
     const imgs = Array.from(deck.querySelectorAll('.svc-stage-img'));
     const caption = document.getElementById('svcCaption');
-    const labels = ['01 / Exterior Wash', '02 / Interior Care', '03 / Paint & Ceramic'];
+    const labels = (cfg.home && cfg.home.servicesDeck && Array.isArray(cfg.home.servicesDeck.items) && cfg.home.servicesDeck.items.length)
+      ? cfg.home.servicesDeck.items.map((item, i) => `${String(i + 1).padStart(2, '0')} / ${item.title}`)
+      : ['01 / Exterior Wash', '02 / Interior Care', '03 / Paint & Ceramic'];
     let activeIdx = 0;
     let paused = false;
     let timer = null;
@@ -524,7 +567,16 @@
   // Kinetic Auto-Rotating Reviews Showcase (6 reviews, 3D tilt-slide + photo crossfade)
   const revShowcase = document.getElementById('reviewsShowcase');
   if (revShowcase) {
-    const reviews = [
+    const reviews = (cfg.reviews && Array.isArray(cfg.reviews.items) && cfg.reviews.items.length)
+      ? cfg.reviews.items.map(r => ({
+          quote: r.quote.startsWith('“') ? r.quote : `“${r.quote}”`,
+          service: r.service || '',
+          author: r.author || '',
+          vehicle: r.vehicle || '',
+          detail: r.detail || '',
+          photo: r.photo || 'assets/images/home/image_8.jpg'
+        }))
+      : [
       {
         quote: '“Trusted by car enthusiasts who demand perfection. ARZOO DEMO CAR restored my vehicle with unmatched precision and attention to every single detail.”',
         service: 'Paint Protection',
@@ -625,7 +677,7 @@
       if (qAuthor) qAuthor.textContent = r.author;
       if (qVehicle) qVehicle.textContent = r.vehicle;
       if (qDetail) qDetail.textContent = r.detail;
-      if (qLabel) qLabel.textContent = `0${idx + 1} / 0${reviews.length}`;
+      if (qLabel) qLabel.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(reviews.length).padStart(2, '0')}`;
 
       if (qPhoto) {
         qPhoto.src = r.photo;

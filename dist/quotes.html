@@ -1,0 +1,784 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARZOO DEMO CAR — Pricing &amp; Quotes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cobalt': '#1456C6',
+        'on-cobalt': '#FFFFFF',
+        'obsidian': '#1C1D20',
+        'on-obsidian': '#F3F4F6',
+        'obsidian-muted': '#9CA3AF',
+        'light-primary': '#003F9C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1456C6',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5D89',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE3F5',
+        'light-on-secondary-container': '#1E2F58',
+        'light-tertiary': '#7A2D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#E6E8ED',
+        'light-on-background': '#191B22',
+        'light-surface': '#E6E8ED',
+        'light-surface-dim': '#D7DAE2',
+        'light-surface-bright': '#F4F5F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F7',
+        'light-surface-container': '#ECEEF2',
+        'light-surface-container-high': '#E1E4EB',
+        'light-surface-container-highest': '#D5D9E2',
+        'light-on-surface': '#191B22',
+        'light-on-surface-variant': '#5A5E6B',
+        'light-outline': '#737785',
+        'light-outline-variant': '#C7CBD6',
+        'light-inverse-surface': '#1C1D20',
+        'light-inverse-on-surface': '#F3F4F6',
+        'dark-primary': '#B1C5FF',
+        'dark-on-primary': '#002C71',
+        'dark-primary-container': '#1456C6',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B5C5F7',
+        'dark-on-secondary': '#1E2F58',
+        'dark-secondary-container': '#354670',
+        'dark-on-secondary-container': '#DAE2FF',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141518',
+        'dark-on-background': '#E8EAEF',
+        'dark-surface': '#1C1D20',
+        'dark-surface-dim': '#141518',
+        'dark-surface-bright': '#2A2C30',
+        'dark-surface-container-lowest': '#101114',
+        'dark-surface-container-low': '#1C1D20',
+        'dark-surface-container': '#232529',
+        'dark-surface-container-high': '#2C2E33',
+        'dark-surface-container-highest': '#36383E',
+        'dark-on-surface': '#E8EAEF',
+        'dark-on-surface-variant': '#A3A7B3',
+        'dark-outline': '#8D909F',
+        'dark-outline-variant': '#3D4049',
+        'dark-inverse-surface': '#F3F4F7',
+        'dark-inverse-on-surface': '#191B22',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-1.0px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .ruler-ticks {
+      background-image: repeating-linear-gradient(to right, rgba(115, 119, 133, 0.35) 0 1px, transparent 1px 10px);
+    }
+    /* Architectural Box Elevation & Surface Craft */
+    nav[aria-label="Primary navigation"] {
+      box-shadow: inset 0 1px 2px rgba(25, 27, 34, 0.06), 0 0 0 1px rgba(199, 203, 214, 0.75);
+    }
+    nav[aria-label="Primary navigation"] a[aria-current="page"] {
+      box-shadow: 0 2px 6px -1px rgba(25, 27, 34, 0.10), 0 0 0 1px rgba(199, 203, 214, 0.45);
+    }
+    .rounded-xl.bg-light-surface-container-lowest,
+    .rounded-lg.bg-light-surface-container-lowest {
+      box-shadow: 0 0 0 1px rgba(199, 203, 214, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 14px 32px -14px rgba(25, 27, 34, 0.12), 0 4px 10px -4px rgba(25, 27, 34, 0.05);
+    }
+    .rounded-xl.bg-light-surface-container-low,
+    .rounded-lg.bg-light-surface-container-low {
+      box-shadow: 0 0 0 1px rgba(199, 203, 214, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 22px -12px rgba(25, 27, 34, 0.09);
+    }
+    .rounded-xl.bg-dark-surface-container,
+    .rounded-xl.bg-obsidian {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 36px -14px rgba(0, 0, 0, 0.50);
+    }
+    .rounded-xl.bg-cobalt {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.14), 0 22px 46px -14px rgba(20, 86, 198, 0.48);
+    }
+    .rounded-xl.overflow-hidden {
+      box-shadow: 0 0 0 1px rgba(25, 27, 34, 0.08), 0 16px 36px -16px rgba(25, 27, 34, 0.16);
+    }
+    .service-card, .tier-card, .gallery-card, a[data-component-type="card"], .faq-item {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .service-card:hover, .tier-card:hover, .gallery-card:hover, a[data-component-type="card"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1px rgba(20, 86, 198, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 20px 40px -14px rgba(25, 27, 34, 0.16);
+    }
+  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <meta name="description" content="Transparent studio rates and interactive detailing quote builder with itemized vehicle class pricing.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ARZOO DEMO CAR — Pricing &amp; Quotes">
+  <meta property="og:description" content="Transparent studio rates and interactive detailing quote builder with itemized vehicle class pricing.">
+  <meta property="og:image" content="assets/images/home/image_8.jpg">
+  <style>:root{--brand-primary:#1456C6;--brand-obsidian:#1C1D20;--brand-surface:#E6E8ED;}</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRepair","name":"ARZOO DEMO CAR","description":"Transparent studio rates and interactive detailing quote builder with itemized vehicle class pricing.","telephone":"+91 6353390918","email":"hello@arzoodemocar.com","address":{"@type":"PostalAddress","streetAddress":"123 Express Way, Auto District","addressLocality":"London, E14 5RE","addressCountry":"United Kingdom"}}</script>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared App Shell Header -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-6">
+      <a href="index.html" class="flex items-center gap-2.5 text-light-on-surface">
+        <svg class="w-6 h-6 shrink-0" width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="13.5" stroke="currentColor" stroke-width="2.2"/><path d="M10 22L16 8.5L22 22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 17.5H19.8" stroke="#1456C6" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="12" r="1.4" fill="#1456C6"/></svg>
+        <span class="font-headline text-title-md tracking-tight uppercase" data-design-text-token="title-md">ARZOO DEMO CAR</span>
+      </a>
+      <div class="hidden lg:flex items-center gap-6">
+        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">CALL: +91 6353390918</span>
+        <nav aria-label="Primary navigation" class="flex items-center gap-1 bg-light-surface-container-low rounded-full p-1">
+          <a href="index.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-headline text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="services.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-headline text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Services</a>
+          <a href="about.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-headline text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">About Us</a>
+          <a href="our-work.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-headline text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Our Work</a>
+          <a href="quotes.html" class="px-4 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface font-headline text-label-lg" aria-current="page" data-design-text-token="label-lg">Pricing</a>
+          <a href="contact.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-headline text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+      </div>
+      <a href="contact.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-obsidian text-on-obsidian px-6 py-2.5 font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:bg-cobalt"><span data-design-text-token="label-lg">Book a Detail</span></a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Editorial Header -->
+    <section class="max-w-7xl mx-auto px-page-margin pt-12 pb-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+          <span class="font-label text-label-md text-light-on-surface uppercase" data-design-text-token="label-md">TRANSPARENT STUDIO RATES</span>
+          <span class="inline-flex items-center gap-2 self-start rounded-full bg-light-surface-container-lowest px-4 py-1.5 font-label text-label-sm text-light-on-surface uppercase">
+            <span class="w-2 h-2 rounded-full bg-cobalt"></span>
+            NO HIDDEN PREP FEES
+          </span>
+        </div>
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <h1 class="font-display text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">Bespoke Care, Itemized to the Dollar.</h1>
+          <p class="font-label text-label-md text-light-on-surface-variant uppercase max-w-xl" data-design-text-token="label-md">
+            SELECT A CORE STUDIO PACKAGE BELOW OR CONFIGURE YOUR VEHICLE CLASS AND PROTECTIVE ADD-ONS IN THE LIVE QUOTE STUDIO.
+          </p>
+        </div>
+      </div>
+
+      <!-- Editorial Tier Matrix (Asymmetric 12-Col Bento) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-12 items-stretch">
+        <!-- Tier 1 -->
+        <article class="tier-card rounded-xl bg-light-surface-container-low p-7 lg:col-span-4 flex flex-col justify-between gap-6 border border-transparent transition-colors">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase">01 • ESSENTIAL</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase tabular-nums">4 HRS</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Essential Studio Detail</h2>
+              <p class="font-label text-label-sm text-cobalt uppercase mt-1">BEST FOR: NEW &amp; GARAGED DAILY DRIVERS</p>
+            </div>
+            <div class="font-display text-display-md text-light-on-surface tabular-nums">$240</div>
+            <p class="font-body text-body-md text-light-on-surface-variant">Complete pH-neutral reset, wheel decon, and 6-month SiO2 sealant.</p>
+            <ul class="flex flex-col gap-2.5 pt-4 border-t border-light-outline-variant font-body text-body-sm text-light-on-surface">
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-cobalt text-[16px]" aria-hidden="true">check_circle</span><span>0 PPM deionized snow foam &amp; iron fallout decon</span></li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-cobalt text-[16px]" aria-hidden="true">check_circle</span><span>Deep barrel, caliper &amp; arch steam cleanse</span></li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-cobalt text-[16px]" aria-hidden="true">check_circle</span><span>Dry-steam cabin sanitize &amp; matte leather feed</span></li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-cobalt text-[16px]" aria-hidden="true">check_circle</span><span>6-month hydrophobic SiO2 paint sealant</span></li>
+            </ul>
+          </div>
+          <button type="button" data-pkg="Essential Studio Detail" data-price="240" data-time="4 Hours" class="select-pkg-btn w-full rounded-full bg-light-surface-container-lowest text-light-on-surface py-3 font-headline text-label-lg hover:bg-obsidian hover:text-on-obsidian transition-colors duration-state-change ease-state-change">
+            Configure Tier 01
+          </button>
+        </article>
+
+        <!-- Tier 2 (Cobalt Focal) -->
+        <article class="tier-card rounded-xl bg-cobalt text-on-cobalt p-7 lg:col-span-4 flex flex-col justify-between gap-6 border border-transparent transition-colors">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-cobalt/90 uppercase">02 • SIGNATURE</span>
+              <span class="font-label text-label-sm text-on-cobalt/90 uppercase tabular-nums">1.5 DAYS</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-md text-on-cobalt">Signature Correction</h2>
+              <p class="font-label text-label-sm text-on-cobalt/85 uppercase mt-1">MOST BOOKED • SWIRL &amp; HAZE REMOVAL</p>
+            </div>
+            <div class="font-display text-display-md text-on-cobalt tabular-nums">$690</div>
+            <p class="font-body text-body-md text-on-cobalt/90">Two-stage machine polish removing 85%+ swirl marks + 2-year ceramic coat.</p>
+            <ul class="flex flex-col gap-2.5 pt-4 border-t border-on-cobalt/20 font-body text-body-sm text-on-cobalt">
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-on-cobalt text-[16px]" aria-hidden="true">check_circle</span><span>48-point ultrasonic clearcoat depth mapping</span></li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-on-cobalt text-[16px]" aria-hidden="true">check_circle</span><span>2-stage rotary &amp; DA swirl correction (85%+)</span></li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-on-cobalt text-[16px]" aria-hidden="true">check_circle</span><span>2-year infrared-cured 9H ceramic coating</span></li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-on-cobalt text-[16px]" aria-hidden="true">check_circle</span><span>Full Essential interior &amp; glass prep included</span></li>
+            </ul>
+          </div>
+          <button type="button" data-pkg="Signature Correction" data-price="690" data-time="1.5 Days" class="select-pkg-btn w-full inline-flex items-center justify-between gap-3 rounded-full bg-light-surface-container-lowest text-light-on-surface pl-5 pr-2 py-2 font-headline text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span>Configure Tier 02</span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-cobalt text-on-cobalt" aria-hidden="true">
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </span>
+          </button>
+        </article>
+
+        <!-- Tier 3 -->
+        <article class="tier-card rounded-xl bg-light-surface-container-lowest p-7 lg:col-span-4 flex flex-col justify-between gap-6 border border-transparent transition-colors">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-cobalt uppercase">03 • CONCOURS</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase tabular-nums">3 DAYS</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Concierge Ceramic</h2>
+              <p class="font-label text-label-sm text-cobalt uppercase mt-1">COLLECTORS • SHOWROOM MIRROR FINISH</p>
+            </div>
+            <div class="font-display text-display-md text-light-on-surface tabular-nums">$1,450</div>
+            <p class="font-body text-body-md text-light-on-surface-variant">3-stage concours correction + infrared-cured 5-year dual-layer 9H matrix.</p>
+            <ul class="flex flex-col gap-2.5 pt-4 border-t border-light-outline-variant font-body text-body-sm text-light-on-surface">
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-cobalt text-[16px]" aria-hidden="true">check_circle</span><span>3-stage jeweling polish for 95%+ optical clarity</span></li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-cobalt text-[16px]" aria-hidden="true">check_circle</span><span>Dual-layer 5-year 9H ceramic + topcoat</span></li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-cobalt text-[16px]" aria-hidden="true">check_circle</span><span>Wheel face, caliper &amp; trim ceramic sealing</span></li>
+              <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-cobalt text-[16px]" aria-hidden="true">check_circle</span><span>Written gloss-unit log &amp; 30-day checkup</span></li>
+            </ul>
+          </div>
+          <button type="button" data-pkg="Concierge Ceramic" data-price="1450" data-time="3 Days" class="select-pkg-btn w-full rounded-full bg-light-surface-container-low text-light-on-surface py-3 font-headline text-label-lg hover:bg-obsidian hover:text-on-obsidian transition-colors duration-state-change ease-state-change">
+            Configure Tier 03
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-page-margin">
+      <div class="h-3 ruler-ticks" aria-hidden="true"></div>
+    </div>
+
+    <!-- Storytelling: Why We Price by Surface & Time + Package Comparison -->
+    <section class="max-w-7xl mx-auto px-page-margin py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <span class="font-label text-label-sm text-cobalt uppercase" data-design-text-token="label-sm">THE PRICING PHILOSOPHY</span>
+          <h2 class="font-headline text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">
+            <span class="text-light-on-surface-variant">Why We Price</span> by Surface &amp; Hours.
+          </h2>
+        </div>
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Flat-rate &#34;$99 details&#34; only work by cutting corners—reusing dirty pads, skipping iron decontamination, and rushing polish passes. Our studio rates reserve dedicated climate-controlled bay hours, fresh microfiber per chassis, and full ultrasonic paint logging.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="rounded-xl bg-light-surface-container-low p-5">
+              <div class="font-label text-label-sm text-cobalt uppercase">01 • BAY HOURS</div>
+              <p class="font-body text-body-md text-light-on-surface mt-2">Unrushed 4 to 36-hour studio allocation.</p>
+            </div>
+            <div class="rounded-xl bg-light-surface-container-lowest p-5">
+              <div class="font-label text-label-sm text-cobalt uppercase">02 • FRESH MEDIA</div>
+              <p class="font-body text-body-md text-light-on-surface mt-2">Single-use plush towels &amp; sealed pads.</p>
+            </div>
+            <div class="rounded-xl bg-light-surface-container-low p-5">
+              <div class="font-label text-label-sm text-cobalt uppercase">03 • GLOSS LOG</div>
+              <p class="font-body text-body-md text-light-on-surface mt-2">Written 48-point depth &amp; warranty card.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio Tier Comparison Matrix -->
+      <div class="mt-14 rounded-xl bg-light-surface-container-lowest p-6 md:p-8 overflow-x-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 border-b border-light-outline-variant">
+          <div>
+            <span class="font-label text-label-sm text-cobalt uppercase">SPECIFICATION MATRIX</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface mt-1">Compare Studio Deliverables</h3>
+          </div>
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase">ALL PRICES BEFORE VEHICLE CLASS</span>
+        </div>
+        <table class="w-full text-left border-collapse mt-4">
+          <thead>
+            <tr class="border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant uppercase">
+              <th class="py-3.5 pr-4">Studio Protocol</th>
+              <th class="py-3.5 px-4">Essential ($240)</th>
+              <th class="py-3.5 px-4 text-cobalt">Signature ($690)</th>
+              <th class="py-3.5 pl-4">Concierge ($1,450)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant/60 font-body text-body-md text-light-on-surface">
+            <tr>
+              <td class="py-3.5 pr-4 text-light-on-surface-variant">0 PPM Deionized Wash &amp; Clay</td>
+              <td class="py-3.5 px-4">Included</td>
+              <td class="py-3.5 px-4 font-headline">Included</td>
+              <td class="py-3.5 pl-4">Included</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4 text-light-on-surface-variant">48-Point Ultrasonic Paint Log</td>
+              <td class="py-3.5 px-4 text-light-on-surface-variant">Visual Check</td>
+              <td class="py-3.5 px-4 font-headline">Full Digital Log</td>
+              <td class="py-3.5 pl-4">Full Digital + Gloss Report</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4 text-light-on-surface-variant">Machine Paint Correction</td>
+              <td class="py-3.5 px-4 text-light-on-surface-variant">—</td>
+              <td class="py-3.5 px-4 font-headline">2-Stage (85%+ Swirls)</td>
+              <td class="py-3.5 pl-4">3-Stage Jeweling (95%+)</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4 text-light-on-surface-variant">Protective Coating &amp; Curing</td>
+              <td class="py-3.5 px-4">6-Month SiO2 Sealant</td>
+              <td class="py-3.5 px-4 font-headline">2-Year 9H Ceramic (IR)</td>
+              <td class="py-3.5 pl-4">5-Year Dual-Layer 9H (IR)</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-4 text-light-on-surface-variant">30-Day Complimentary Checkup</td>
+              <td class="py-3.5 px-4 text-light-on-surface-variant">—</td>
+              <td class="py-3.5 px-4 font-headline">Included</td>
+              <td class="py-3.5 pl-4">Included + Annual Audit</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Dark Obsidian Live Quote Studio -->
+    <section id="quoteBuilder" class="bg-obsidian text-on-obsidian py-20">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="font-label text-label-sm text-obsidian-muted uppercase" data-design-text-token="label-sm">INTERACTIVE QUOTE STUDIO</span>
+            <h2 class="font-headline text-display-md text-on-obsidian mt-2 text-balance" data-design-text-token="display-md">
+              Build Your Exact Studio Estimate.
+            </h2>
+          </div>
+          <span class="font-label text-label-sm text-obsidian-muted uppercase tabular-nums">VALID 30 DAYS • NO HIDDEN PREP FEES</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Configurator -->
+          <div class="lg:col-span-7 flex flex-col gap-8">
+            <div class="flex flex-col gap-3">
+              <span class="font-label text-label-md text-obsidian-muted uppercase">1. VEHICLE CLASS</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" data-mult="1" data-vlabel="Coupe / Sedan" class="veh-btn rounded-xl border border-cobalt bg-cobalt text-on-cobalt p-4 text-left font-headline text-label-lg">
+                  Coupe / Sedan
+                  <span class="block font-label text-label-sm text-on-cobalt/90 mt-1">Standard Rate</span>
+                </button>
+                <button type="button" data-mult="1.2" data-vlabel="SUV / 4x4" class="veh-btn rounded-xl border border-dark-outline-variant bg-dark-surface-container text-on-obsidian p-4 text-left font-headline text-label-lg">
+                  SUV / 4x4
+                  <span class="block font-label text-label-sm text-obsidian-muted mt-1">+20% Surface</span>
+                </button>
+                <button type="button" data-mult="1.35" data-vlabel="Classic / Exotic" class="veh-btn rounded-xl border border-dark-outline-variant bg-dark-surface-container text-on-obsidian p-4 text-left font-headline text-label-lg">
+                  Classic / Exotic
+                  <span class="block font-label text-label-sm text-obsidian-muted mt-1">+35% Bespoke</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <span class="font-label text-label-md text-obsidian-muted uppercase">2. PROTECTIVE ADD-ONS</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-center justify-between gap-3 rounded-xl border border-dark-outline-variant bg-dark-surface-container p-4 cursor-pointer hover:border-cobalt">
+                  <div class="flex items-center gap-3">
+                    <input type="checkbox" class="addon-check rounded text-cobalt focus:ring-cobalt" data-name="Engine Bay Dress" data-cost="95">
+                    <span class="font-body text-body-md text-on-obsidian">Engine Bay Dress</span>
+                  </div>
+                  <span class="font-label text-label-md text-on-obsidian tabular-nums">+$95</span>
+                </label>
+                <label class="flex items-center justify-between gap-3 rounded-xl border border-dark-outline-variant bg-dark-surface-container p-4 cursor-pointer hover:border-cobalt">
+                  <div class="flex items-center gap-3">
+                    <input type="checkbox" class="addon-check rounded text-cobalt focus:ring-cobalt" data-name="Glass Hydro Coating" data-cost="110">
+                    <span class="font-body text-body-md text-on-obsidian">Glass Hydro Coating</span>
+                  </div>
+                  <span class="font-label text-label-md text-on-obsidian tabular-nums">+$110</span>
+                </label>
+                <label class="flex items-center justify-between gap-3 rounded-xl border border-dark-outline-variant bg-dark-surface-container p-4 cursor-pointer hover:border-cobalt">
+                  <div class="flex items-center gap-3">
+                    <input type="checkbox" class="addon-check rounded text-cobalt focus:ring-cobalt" data-name="Wheel &amp; Caliper Ceramic" data-cost="220">
+                    <span class="font-body text-body-md text-on-obsidian">Wheel &amp; Caliper Ceramic</span>
+                  </div>
+                  <span class="font-label text-label-md text-on-obsidian tabular-nums">+$220</span>
+                </label>
+                <label class="flex items-center justify-between gap-3 rounded-xl border border-dark-outline-variant bg-dark-surface-container p-4 cursor-pointer hover:border-cobalt">
+                  <div class="flex items-center gap-3">
+                    <input type="checkbox" class="addon-check rounded text-cobalt focus:ring-cobalt" data-name="Headlight Restoration" data-cost="140">
+                    <span class="font-body text-body-md text-on-obsidian">Headlight Restoration</span>
+                  </div>
+                  <span class="font-label text-label-md text-on-obsidian tabular-nums">+$140</span>
+                </label>
+              </div>
+            </div>
+
+            <form id="quoteForm" class="flex flex-col sm:flex-row gap-3 pt-2">
+              <input type="text" required placeholder="Vehicle (e.g. 2024 Porsche 911)" aria-label="Vehicle make and model" class="flex-1 rounded-full bg-dark-surface-container border border-dark-outline-variant px-5 py-3 font-body text-body-md text-on-obsidian placeholder:text-obsidian-muted focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none">
+              <input type="email" required placeholder="Email for formal quote PDF" aria-label="Email address" class="flex-1 rounded-full bg-dark-surface-container border border-dark-outline-variant px-5 py-3 font-body text-body-md text-on-obsidian placeholder:text-obsidian-muted focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none">
+              <button type="submit" class="rounded-full bg-cobalt text-on-cobalt px-6 py-3 font-headline text-label-lg hover:bg-light-surface-container-lowest hover:text-light-on-surface transition-colors duration-state-change ease-state-change shrink-0">
+                Email Quote
+              </button>
+            </form>
+            <p id="quoteStatus" class="hidden font-label text-label-sm text-on-obsidian uppercase" role="status"></p>
+          </div>
+
+          <!-- Right Floating White Itemized Card -->
+          <aside class="lg:col-span-5 rounded-xl bg-light-surface-container-lowest text-light-on-surface p-8 flex flex-col gap-6">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-4">
+              <span class="font-label text-label-sm text-cobalt uppercase">ITEMIZED ESTIMATE</span>
+              <span id="sumTime" class="font-label text-label-sm text-light-on-surface-variant uppercase tabular-nums">1.5 DAYS</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-light-on-surface-variant">Package</span>
+                <span id="sumPkg" class="font-headline text-title-md text-light-on-surface">Signature Correction</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-light-on-surface-variant">Vehicle Class</span>
+                <span id="sumVeh" class="font-headline text-title-md text-light-on-surface">Coupe / Sedan</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-light-on-surface-variant">Add-Ons</span>
+                <span id="sumAddons" class="font-label text-label-md text-light-on-surface tabular-nums">$0</span>
+              </div>
+            </div>
+
+            <div class="pt-6 border-t border-light-outline-variant flex items-end justify-between">
+              <div>
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase">ESTIMATED TOTAL</span>
+                <div id="sumTotal" class="font-display text-display-md text-light-on-surface tabular-nums mt-1">$690</div>
+                <span class="block font-label text-label-sm text-light-on-surface-variant uppercase mt-1">20% DEPOSIT TO RESERVE • BALANCE AT HANDOVER</span>
+              </div>
+              <a href="contact.html" class="inline-flex items-center gap-2 rounded-full bg-cobalt text-on-cobalt px-5 py-2.5 font-headline text-label-lg hover:bg-obsidian transition-colors duration-state-change ease-state-change shrink-0">
+                <span>Lock Slot</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Process Strip -->
+    <section class="max-w-7xl mx-auto px-page-margin py-14 border-b border-light-outline-variant">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 flex items-center gap-5">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full border-2 border-cobalt text-cobalt shrink-0" aria-hidden="true">
+            <span class="w-2.5 h-2.5 rounded-full bg-cobalt"></span>
+          </span>
+          <h2 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
+            Every Quote Includes Pre-Service Paint Depth Inspection.
+          </h2>
+        </div>
+        <div class="lg:col-span-6 grid grid-cols-4 gap-4 text-center">
+          <div class="flex flex-col items-center gap-2">
+            <span class="w-10 h-10 rounded-full bg-cobalt text-on-cobalt inline-flex items-center justify-center font-label text-label-sm tabular-nums">01</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">QUOTE</span>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <span class="w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface inline-flex items-center justify-center font-label text-label-sm tabular-nums">02</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">DROP-OFF</span>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <span class="w-10 h-10 rounded-full bg-obsidian text-on-obsidian inline-flex items-center justify-center font-label text-label-sm tabular-nums">03</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">STUDIO</span>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <span class="w-10 h-10 rounded-full bg-cobalt text-on-cobalt inline-flex items-center justify-center font-label text-label-sm tabular-nums">04</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">HANDOVER</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Reviews & Client Testimonials -->
+    <section class="max-w-7xl mx-auto px-page-margin py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-label text-label-sm text-cobalt uppercase" data-design-text-token="label-sm">GOOGLE REVIEWS • 4.9 / 5.0</span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface mt-1" data-design-text-token="headline-lg">
+            What Owners Say About Our Quotes &amp; Value.
+          </h2>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface-variant uppercase">428 VERIFIED REVIEWS</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="rounded-xl bg-light-surface-container-lowest p-7 flex flex-col justify-between gap-6">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-cobalt uppercase">GOOGLE • ★★★★★</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">VERIFIED</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            “The itemized estimate matched my final invoice to the penny. They even photographed the paint readings before touching a panel.”
+          </p>
+          <div>
+            <div class="font-headline text-title-md text-light-on-surface">David Chen</div>
+            <div class="font-label text-label-sm text-light-on-surface-variant uppercase mt-0.5">BMW M3 TOURING</div>
+          </div>
+        </article>
+        <article class="rounded-xl bg-light-surface-container-low p-7 flex flex-col justify-between gap-6">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-cobalt uppercase">GOOGLE • ★★★★★</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">VERIFIED</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            “Booked Tier 03 Concierge Ceramic with wheel coating. Worth every pound—washing takes fifteen minutes now.”
+          </p>
+          <div>
+            <div class="font-headline text-title-md text-light-on-surface">Priya Patel</div>
+            <div class="font-label text-label-sm text-light-on-surface-variant uppercase mt-0.5">ASTON MARTIN VANTAGE</div>
+          </div>
+        </article>
+        <article class="rounded-xl bg-light-surface-container-lowest p-7 flex flex-col justify-between gap-6">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-cobalt uppercase">GOOGLE • ★★★★★</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">VERIFIED</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            “Zero upsell pressure. They advised against a heavier cut on my G-Wagen’s edges and saved clearcoat depth.”
+          </p>
+          <div>
+            <div class="font-headline text-title-md text-light-on-surface">James Gallagher</div>
+            <div class="font-label text-label-sm text-light-on-surface-variant uppercase mt-0.5">MERCEDES-AMG G63</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pricing & Warranty FAQ -->
+    <section class="max-w-7xl mx-auto px-page-margin pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4 flex flex-col gap-3">
+          <span class="font-label text-label-sm text-cobalt uppercase">PRICING FAQ</span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">Quotes, Warranty &amp; Terms.</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Everything you need to know about deposits, multi-vehicle collector rates, and our 5-year ceramic warranty.
+          </p>
+        </div>
+        <div class="lg:col-span-8 flex flex-col gap-3">
+          <div class="faq-item rounded-xl bg-light-surface-container-lowest p-6">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="true">
+              <span class="font-headline text-title-md text-light-on-surface">Is the online quote binding or does it change at drop-off?</span>
+              <span class="material-symbols-outlined text-cobalt transition-transform duration-200 rotate-180" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel pt-3 font-body text-body-md text-light-on-surface-variant">
+              Your quote is locked once we confirm your vehicle class. If pre-service inspection reveals deep scratches or heavy tree sap requiring extra hours, we seek written approval before proceeding.
+            </div>
+          </div>
+          <div class="faq-item rounded-xl bg-light-surface-container-low p-6">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-headline text-title-md text-light-on-surface">How does the 20% bay reservation deposit work?</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-200" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel hidden pt-3 font-body text-body-md text-light-on-surface-variant">
+              A 20% deposit secures your dedicated climate-controlled bay and technician hours. The remaining 80% balance is settled only after your final 6500K inspection walkaround at handover.
+            </div>
+          </div>
+          <div class="faq-item rounded-xl bg-light-surface-container-lowest p-6">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-headline text-title-md text-light-on-surface">What does the 5-year ceramic warranty cover?</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-200" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel hidden pt-3 font-body text-body-md text-light-on-surface-variant">
+              It covers coating adhesion, UV oxidation resistance, and hydrophobic performance for 60 months, backed by an optional annual studio top-up inspection.
+            </div>
+          </div>
+          <div class="faq-item rounded-xl bg-light-surface-container-low p-6">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-headline text-title-md text-light-on-surface">Why is SUV or Classic / Exotic pricing higher than a Sedan?</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-200" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel hidden pt-3 font-body text-body-md text-light-on-surface-variant">
+              SUVs carry roughly 20–30% more painted surface area and roof height, while classic single-stage lacquers and exotic aero louvers require slower, hand-guided polishing passes.
+            </div>
+          </div>
+          <div class="faq-item rounded-xl bg-light-surface-container-lowest p-6">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-headline text-title-md text-light-on-surface">Do you offer multi-vehicle collector or fleet rates?</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-200" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel hidden pt-3 font-body text-body-md text-light-on-surface-variant">
+              Yes—private collections of three or more vehicles receive bespoke maintenance schedules and 15% preferred studio pricing.
+            </div>
+          </div>
+          <div class="faq-item rounded-xl bg-light-surface-container-low p-6">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-headline text-title-md text-light-on-surface">What is your cancellation or rescheduling policy?</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-200" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel hidden pt-3 font-body text-body-md text-light-on-surface-variant">
+              You can reschedule or cancel free of charge with a full deposit refund up to 48 hours before your reserved bay slot.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Cobalt Footer -->
+  <footer class="bg-cobalt text-on-cobalt py-14">
+    <div class="max-w-7xl mx-auto px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-on-cobalt/20">
+        <div class="md:col-span-5 flex flex-col gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full border-2 border-on-cobalt" aria-hidden="true"><span class="w-1.5 h-1.5 rounded-full bg-on-cobalt"></span></span>
+            <span class="font-headline text-title-md uppercase" data-design-text-token="title-md">ARZOO DEMO CAR</span>
+          </div>
+          <p class="font-label text-label-sm text-on-cobalt/85 uppercase max-w-sm" data-design-text-token="label-sm">STUDIO DETAILING, CERAMIC COATING &amp; PAINT RESTORATION.</p>
+        </div>
+        <div class="md:col-span-4 flex flex-col gap-6">
+          <div><span class="font-label text-label-sm text-on-cobalt/90 uppercase" data-design-text-token="label-sm">Direct Studio Concierge</span><div class="font-headline text-headline-sm text-on-cobalt mt-1" data-design-text-token="headline-sm"><a href="mailto:hello@arzoodemocar.com" class="hover:underline">hello@arzoodemocar.com</a></div></div>
+          <div class="grid grid-cols-2 gap-6">
+            <ul class="flex flex-col gap-2 font-label text-label-sm uppercase"><li><a href="index.html" class="hover:underline">Home</a></li><li><a href="services.html" class="hover:underline">Services</a></li><li><a href="about.html" class="hover:underline">About Us</a></li></ul>
+            <ul class="flex flex-col gap-2 font-label text-label-sm uppercase"><li><a href="our-work.html" class="hover:underline">Our Work</a></li><li><a href="quotes.html" class="hover:underline">Pricing</a></li><li><a href="contact.html" class="hover:underline">Contact</a></li></ul>
+          </div>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-6">
+          <div><span class="font-label text-label-sm text-on-cobalt/90 uppercase" data-design-text-token="label-sm">Join Us</span><div class="mt-1"><a href="about.html" class="font-label text-label-md text-on-cobalt underline uppercase" data-design-text-token="label-md">VIEW OPEN POSITIONS</a></div></div>
+          <div><span class="font-label text-label-sm text-on-cobalt/90 uppercase" data-design-text-token="label-sm">Studio Address</span><p class="font-label text-label-sm text-on-cobalt uppercase mt-1" data-design-text-token="label-sm">123 Express Way, Auto District, London, E14 5RE, United Kingdom</p><a href="https://maps.google.com/?q=123+Express+Way+London+E14+5RE" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 font-label text-label-sm underline uppercase">Google Maps</a></div>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-label text-label-sm text-on-cobalt/80 uppercase">
+        <span>© 2026 ARZOO DEMO CAR STUDIO. ALL RIGHTS RESERVED.</span>
+        <span>MON–SAT: 08:00 – 19:00</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let basePkg = 'Signature Correction';
+    let basePrice = 690;
+    let baseTime = '1.5 DAYS';
+    let vehMult = 1;
+    let vehLabel = 'Coupe / Sedan';
+
+    const updateQuote = () => {
+      let addons = 0;
+      document.querySelectorAll('.addon-check:checked').forEach(c => {
+        addons += Number(c.dataset.cost);
+      });
+      const total = Math.round(basePrice * vehMult) + addons;
+      document.getElementById('sumPkg').textContent = basePkg;
+      document.getElementById('sumTime').textContent = baseTime.toUpperCase();
+      document.getElementById('sumVeh').textContent = vehLabel;
+      document.getElementById('sumAddons').textContent = '$' + addons.toLocaleString();
+      document.getElementById('sumTotal').textContent = '$' + total.toLocaleString();
+    };
+
+    document.querySelectorAll('.select-pkg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        basePkg = btn.dataset.pkg;
+        basePrice = Number(btn.dataset.price);
+        baseTime = btn.dataset.time || '1.5 Days';
+        updateQuote();
+        document.getElementById('quoteBuilder').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.veh-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.veh-btn').forEach(b => {
+          b.classList.remove('border-cobalt', 'bg-cobalt', 'text-on-cobalt');
+          b.classList.add('border-dark-outline-variant', 'bg-dark-surface-container', 'text-on-obsidian');
+          const sub = b.querySelector('span');
+          if (sub) { sub.classList.remove('text-on-cobalt/90'); sub.classList.add('text-obsidian-muted'); }
+        });
+        btn.classList.add('border-cobalt', 'bg-cobalt', 'text-on-cobalt');
+        btn.classList.remove('border-dark-outline-variant', 'bg-dark-surface-container', 'text-on-obsidian');
+        const activeSub = btn.querySelector('span');
+        if (activeSub) { activeSub.classList.add('text-on-cobalt/90'); activeSub.classList.remove('text-obsidian-muted'); }
+        vehMult = Number(btn.dataset.mult);
+        vehLabel = btn.dataset.vlabel;
+        updateQuote();
+      });
+    });
+
+    document.querySelectorAll('.addon-check').forEach(c => c.addEventListener('change', updateQuote));
+
+    document.getElementById('quoteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const s = document.getElementById('quoteStatus');
+      s.textContent = 'QUOTE SENT — CHECK YOUR INBOX FOR THE ITEMIZED STUDIO PDF.';
+      s.classList.remove('hidden');
+      e.target.reset();
+    });
+
+    document.querySelectorAll('.faq-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        const panel = btn.nextElementSibling;
+        const icon = btn.querySelector('.material-symbols-outlined');
+        panel.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+        icon.classList.toggle('text-cobalt');
+        icon.classList.toggle('text-light-on-surface-variant');
+      });
+    });
+  </script>
+
+
+  <script>window.__BUSINESS_CONFIG__ = {"brand":{"name":"ARZOO DEMO CAR","shortName":"ARZOO DEMO CAR","introText":"Arzoo Demo Car","logoImage":null,"loadingLogo":null,"logoWidth":24,"logoHeight":24,"favicon":null,"colors":{"primary":"#1456C6","obsidian":"#1C1D20","surface":"#E6E8ED","onSurface":"#191B22","onSurfaceVariant":"#5A5E6B","outlineVariant":"#C7CBD6"},"redirectSubpageReloadToHome":true,"buttonCopyMap":{"Book a Detail":"Book Now","Book a Details":"Book Now","Explore Services":"View Services","Get Instant Quote":"Get a Quote","Subscribe":"Join List","Request Proposal":"Send Request","Calculate Quote":"Estimate Now"}},"business":{"phone":"+91 6353390918","sms":"+91 6353390918","email":"hello@arzoodemocar.com","address":"123 Express Way, Auto District","cityState":"London, E14 5RE","country":"United Kingdom","hours":"MON–SAT: 08:00 – 19:00","established":"EST. 2016","copyright":"© 2026 ARZOO DEMO CAR STUDIO. ALL RIGHTS RESERVED.","mapsUrl":"https://maps.google.com/?q=123+Express+Way+London+E14+5RE","gmbUrl":"https://maps.google.com/?q=123+Express+Way+London+E14+5RE","social":{"instagram":"","facebook":"","youtube":""},"stats":{"servicesCount":"30k+ Services","satisfactionPercent":"96%","satisfactionLabel":"CUSTOMER SATISFACTION","happyCustomers":"1,200+ HAPPY CUSTOMERS","rating":"4.9","reviewCount":"428"},"certifications":"IDA Master Detailers — Skills-validated technicians on every bay","warranties":"5-Year Infrared-Cured Ceramic Warranty"},"navigation":{"items":[{"label":"Home","href":"index.html"},{"label":"Services","href":"services.html"},{"label":"About Us","href":"about.html"},{"label":"Our Work","href":"our-work.html"},{"label":"Pricing","href":"quotes.html"},{"label":"Contact","href":"contact.html"}],"cta":{"label":"Book a Detail","href":"contact.html"}},"buttonCopyMap":{"Book a Detail":"Book Now","Book a Details":"Book Now","Explore Services":"View Services","Get Instant Quote":"Get a Quote","Subscribe":"Join List","Request Proposal":"Send Request","Calculate Quote":"Estimate Now"},"redirectSubpageReloadToHome":true,"home":{"servicesDeck":{"eyebrow":"Services","headline":"Care That Goes Beyond the Surface.","subheadline":"Precision cleaning, paint correction, and ceramic protection executed in a controlled studio bay.","ctaLabel":"View all services","ctaHref":"services.html","items":[{"title":"Exterior Wash","description":"pH-neutral snow foam, iron decontamination, clay bar treatment, and spot-free air drying.","image":"assets/images/home/image_4.jpg","alt":"Foam lance exterior wash on white sports coupe"},{"title":"Interior Care","description":"Deep steam sanitization, Alcantara brushing, and matte-finish leather conditioning.","image":"assets/images/home/image_5.jpg","alt":"Precision interior leather and console detailing"},{"title":"Paint & Ceramic","description":"Multi-stage machine correction sealed beneath long-term hydrophobic ceramic protection.","image":"assets/images/home/image_6.jpg","alt":"Dual-action machine polishing on cobalt blue paint"}]}},"reviews":{"rating":"4.9","reviewCount":"428","eyebrow":"Client Reviews","items":[{"quote":"Trusted by car enthusiasts who demand perfection. ARZOO DEMO CAR restored my vehicle with unmatched precision and attention to every single detail.","service":"Paint Protection","author":"Marcus Vance","vehicle":"Porsche 911 GT3","detail":"2-Stage Correction + Ceramic","photo":"assets/images/home/image_8.jpg","rating":5,"date":"2 weeks ago"},{"quote":"After three years of track days, the correction and ceramic shield brought back deeper gloss and sharper clarity than factory delivery.","service":"Ceramic Coating","author":"Elena Rostova","vehicle":"Ferrari 296 GTB","detail":"9H Hydrophobic Shield","photo":"assets/images/home/image_7.jpg","rating":5,"date":"1 month ago"},{"quote":"Their interior work saved original leather without any greasy shine — just crisp factory matte texture from dash to door cards.","service":"Interior Care","author":"Julian Thorne","vehicle":"Classic Grand Tourer","detail":"Concours Cabin Restoration","photo":"assets/images/home/image_5.jpg","rating":5,"date":"2 months ago"},{"quote":"Bugs, road film, and rain just sheet straight off now. Washing my daily coupe takes ten minutes instead of an entire Sunday.","service":"Easy Wash","author":"Aarav Mehta","vehicle":"BMW M340i","detail":"Full Decon + Ceramic Coat","photo":"assets/images/home/image_4.jpg","rating":5,"date":"3 months ago"},{"quote":"Every swirl mark under harsh studio LEDs vanished. In afternoon sunlight the metallic blue flake looks liquid.","service":"Paint Correction","author":"Rohan Kapoor","vehicle":"Audi RS5 Coupe","detail":"Multi-Stage Machine Polish","photo":"assets/images/home/image_6.jpg","rating":5,"date":"4 months ago"},{"quote":"Zero rush, honest inspection, and punctual handover. Easily the cleanest detailing bay I have ever handed my keys to.","service":"Full Studio Detail","author":"Vikram Nair","vehicle":"Mercedes-AMG GT","detail":"Exterior + Interior Signature","photo":"assets/images/home/image_3.jpg","rating":5,"date":"5 months ago"}]},"servicesPage":{"hoverPresets":{"all":{"img":"assets/images/services/image_1.jpg","alt":"British racing green Porsche 911 GT3 inside ARZOO DEMO CAR detailing studio","badge":"SIGNATURE DISCIPLINE","title":"Multi-Stage Mirror Correction","price":"(FROM $690)"},"exterior":{"img":"assets/images/home/image_4.jpg","alt":"Foam lance exterior wash on luxury white coupe","badge":"EXTERIOR WASH","title":"pH-Neutral Snow Foam & Decon","price":"(FROM $180)"},"correction":{"img":"assets/images/home/image_6.jpg","alt":"Dual-action machine polishing on cobalt blue paintwork","badge":"PAINT CORRECTION","title":"Dual-Action Swirl Removal","price":"(FROM $490)"},"interior":{"img":"assets/images/home/image_5.jpg","alt":"Precision interior leather and cockpit detailing","badge":"CABIN DETAILING","title":"Steam & Matte Leather Care","price":"(FROM $260)"}}}};</script>
+  <script src="assets/js/motion.js" defer></script>
+</body></html>
